@@ -1,0 +1,1049 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>C++ Unit 4</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#f7f5f0;color:#251f21;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif;line-height:1.65;font-size:16px}
+.cs-wrap{max-width:720px;margin:0 auto;padding:14px 14px 80px}
+.cs-h1{font-size:24px;margin:8px 0 2px}.cs-sub{margin:0 0 12px;color:#585254}
+.cs-tabs{display:flex;gap:8px;margin:10px 0}.cs-tab{flex:1;padding:10px 6px;border:2px solid #251f21;background:#fff;border-radius:12px;font:inherit;font-weight:700;font-size:14px}.cs-tab.on{background:#251f21;color:#fff}
+.cs-unit{background:#fff;border:1px solid #e2ddd2;border-radius:14px;padding:12px 14px;margin:8px 0}.cs-unit-t{font-weight:800;font-size:18px}
+.cs-prog{display:flex;align-items:center;gap:10px;font-size:14px;color:#585254;margin:10px 0}.cs-bar{flex:1;height:10px;background:#e8e3d8;border-radius:6px;overflow:hidden}.cs-bar i{display:block;height:100%;background:#2a7a62}
+.cs-list{display:flex;flex-direction:column;gap:8px}.cs-sec{margin-top:10px;font-weight:800;color:#585254;font-size:14px}
+.cs-item{display:flex;align-items:center;gap:10px;width:100%;text-align:start;background:#fff;border:1px solid #d9d3c6;border-radius:12px;padding:12px;font:inherit;min-height:48px}
+.cs-item.done{border-color:#2a7a62;background:#eefaf4}.cs-no{background:#251f21;color:#fff;border-radius:8px;padding:2px 8px;font-size:13px;font-weight:700;direction:ltr}.cs-it{flex:1;font-weight:600}.cs-it em{font-weight:400;color:#7a5a00;font-size:12px}.cs-st{font-size:13px;color:#585254}
+.cs-tests{display:flex;flex-direction:column;gap:8px;margin:16px 0}
+.cs-btn{border:2px solid #251f21;background:#fff;color:#251f21;border-radius:12px;padding:10px 14px;font:inherit;font-weight:700;min-height:46px}.cs-btn.main{background:#251f21;color:#fff}.cs-btn.dry{background:#ffd6a5;width:100%}.cs-btn.wide{width:100%}.cs-btn:disabled{opacity:.35}
+.cs-link{background:none;border:0;color:#1d5fb4;text-decoration:underline;font:inherit;padding:10px 6px}
+.cs-foot{font-size:12px;color:#7d777a}
+.cs-top{position:sticky;top:0;z-index:5;background:#f7f5f0;display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #e2ddd2;margin-bottom:8px}.cs-back{border:2px solid #251f21;background:#fff;border-radius:10px;padding:6px 10px;font:inherit;font-weight:700}.cs-ttl{font-weight:800;font-size:17px}
+.cs-lead{background:#e8f4ff;border-radius:12px;padding:10px 12px;margin:8px 0}
+.cs-h2{font-size:19px;margin:22px 0 6px;border-top:2px solid #251f21;padding-top:12px}.cs-h3{font-size:17px;margin:14px 0 4px}.cs-p{margin:4px 0}
+.cs-blk{margin:6px 0}.cs-fig{background:#fff;border:1px solid #e2ddd2;border-radius:12px;padding:6px;margin:8px 0;text-align:center}.cs-svg{width:100%;max-width:340px;height:auto}.cs-svg .t{font:600 13px system-ui,sans-serif;fill:#251f21;direction:ltr;unicode-bidi:bidi-override}.cs-svg .l{font:12px system-ui,sans-serif;direction:ltr;unicode-bidi:bidi-override}
+code{background:#efeadf;border-radius:5px;padding:1px 5px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+.cs-pre{background:#1f1d2b;color:#e8e6f0;border-radius:12px;padding:12px;overflow-x:auto;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace;margin:8px 0;white-space:pre;text-align:left}.cs-pre.out{background:#111;color:#9ef0b8}
+.cs-call{border-radius:10px;padding:8px 12px;margin:8px 0;font-size:15px}.cs-call.tip{background:#eefaf4;border:1px solid #2a7a62}.cs-call.warn{background:#fff2e0;border:1px solid #d98a00}
+.cs-outl{font-size:14px;margin:4px 0}
+.cs-trace{background:#fff;border:2px solid #251f21;border-radius:14px;padding:10px;margin:10px 0}
+.cs-lab{font-size:12px;font-weight:800;color:#585254;margin:4px 0}
+.cs-code{background:#1f1d2b;border-radius:10px;padding:6px 0;overflow-x:auto;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;text-align:left;color:#e8e6f0}
+.cs-code .ln{white-space:pre;padding:0 10px 0 4px;border-inline-start:4px solid transparent;min-width:max-content}.cs-code .ln i{display:inline-block;width:2em;color:#7d7a96;font-style:normal;user-select:none}.cs-code .ln.on{background:#3d3a6b;border-inline-start-color:#ffd166;color:#fff}
+.cs-state{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}.cs-box{background:#f7f5f0;border-radius:10px;padding:8px}
+.cs-vars{display:flex;flex-wrap:wrap;gap:6px;direction:ltr}.var{display:inline-flex;gap:6px;align-items:center;background:#fff;border:2px solid #cfc8b8;border-radius:10px;padding:3px 10px;font-family:ui-monospace,monospace;font-size:14px}.var .vn{color:#585254}.var.new{border-color:#e07a00;background:#fff4de}
+.var.arr{display:block;width:100%}.var.arr .vn{display:block}.cells{overflow-x:auto}.row{display:flex;gap:3px;margin:2px 0}.cell{display:inline-flex;flex-direction:column;align-items:center;min-width:34px;border:2px solid #251f21;background:#bde0fe;border-radius:6px;padding:2px 4px}.cell i{font-size:10px;color:#585254;font-style:normal}.cell.hot{background:#ffd166}.empty{color:#7d777a;font-size:13px}
+.cs-out{background:#111;color:#9ef0b8;border-radius:8px;padding:8px;margin:0;min-height:36px;font:13px/1.5 ui-monospace,monospace;text-align:left;white-space:pre-wrap;overflow-x:auto}
+.cs-note{background:#fff4de;border:1px solid #e07a00;border-radius:10px;padding:8px 10px;margin:8px 0;font-weight:600;min-height:44px}
+.cs-nav{display:flex;align-items:center;gap:8px;justify-content:space-between}.cs-nav .cs-btn{flex:1}.cs-count{font:600 13px ui-monospace,monospace;color:#585254}
+.cs-q{background:#fff;border:1px solid #d9d3c6;border-radius:14px;padding:12px;margin:12px 0}.cs-q.ok{border:2px solid #2a7a62}.cs-q.no{border:2px solid #c0262d}
+.cs-qh{display:flex;gap:8px;align-items:center;margin-bottom:6px}.cs-qn{background:#251f21;color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}.cs-qt{font-size:13px;color:#585254;font-weight:700}
+.cs-qq{font-weight:600;margin:4px 0}.cs-in{font-size:13px;color:#585254;margin:4px 0}
+.cs-ta,.cs-inp{width:100%;border:2px solid #251f21;border-radius:10px;padding:10px;font:14px/1.5 ui-monospace,Menlo,monospace;background:#fff;text-align:left}.cs-ta.code{background:#fbfaf6}
+.cs-opts{display:flex;flex-direction:column;gap:8px}.cs-opt{text-align:start;border:2px solid #cfc8b8;background:#fff;border-radius:12px;padding:10px 12px;font:inherit;min-height:46px}.cs-opt.sel{border-color:#251f21;background:#e8f4ff}
+.cs-act{display:flex;gap:8px;align-items:center;margin-top:8px}
+.cs-fb{margin-top:8px;border-radius:10px;padding:0}.cs-fb.good,.cs-fb.bad,.cs-fb.warn,.cs-fb.info{padding:10px}.cs-fb.good{background:#eefaf4;border:2px solid #2a7a62}.cs-fb.bad{background:#fff0f0;border:2px solid #c0262d}.cs-fb.warn{background:#fff4de}.cs-fb.info{background:#e8f4ff}
+.cs-fbt{font-weight:800}.cs-why{margin-top:6px;font-size:15px}.cs-det{white-space:pre-wrap;background:#1f1d2b;color:#ffb4b4;border-radius:8px;padding:8px;margin:6px 0;font:12.5px ui-monospace,monospace;text-align:left}
+.cs-dry{margin-top:10px}.cs-hint{font-weight:700;margin:8px 0 2px}
+.cs-scorebar{background:#251f21;color:#fff;border-radius:12px;padding:10px 14px;margin:16px 0;text-align:center}
+.cs-nav2{display:flex;gap:8px}.cs-nav2 .cs-btn{flex:1}
+.cs-big{font-size:20px;font-weight:800;padding:14px;border-radius:12px;margin:12px 0;text-align:center}.cs-big.good{background:#eefaf4;border:2px solid #2a7a62}.cs-big.bad{background:#fff0f0;border:2px solid #c0262d}.cs-rev{background:#fff;border:1px solid #d9d3c6;border-radius:10px;padding:8px;margin:6px 0}
+@media (min-width:600px){.cs-state{grid-template-columns:1fr 1fr}}
+</style><meta name="theme-color" content="#251f21"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"></head><body><div id="app"></div><script>/* Mini C++ subset interpreter (offline). Works in browser and node. */
+(function (root) {
+'use strict';
+const KW_TYPES = new Set(['int','double','float','char','bool','string','long','short','unsigned','signed','auto','size_t','void','const']);
+const INT_T = { bool:{b:1,s:false}, char:{b:8,s:true}, short:{b:16,s:true}, int:{b:32,s:true}, uint:{b:32,s:false}, long:{b:64,s:true}, ull:{b:64,s:false} };
+class CppError extends Error { constructor(kind, msg, line) { super(msg); this.kind = kind; this.line = line; } }
+
+/* ---------------- tokenizer ---------------- */
+function tokenize(src) {
+  const toks = []; let i = 0, line = 1; const n = src.length;
+  const ops3 = ['<<=','>>=','...']; const ops2 = ['<<','>>','<=','>=','==','!=','&&','||','++','--','+=','-=','*=','/=','%=','->','::','&=','|=','^='];
+  while (i < n) {
+    const c = src[i];
+    if (c === '\n') { line++; i++; continue; }
+    if (/\s/.test(c)) { i++; continue; }
+    if (c === '/' && src[i+1] === '/') { while (i < n && src[i] !== '\n') i++; continue; }
+    if (c === '/' && src[i+1] === '*') { i += 2; while (i < n && !(src[i] === '*' && src[i+1] === '/')) { if (src[i] === '\n') line++; i++; } i += 2; continue; }
+    if (c === '#') { while (i < n && src[i] !== '\n') i++; continue; }
+    if (/[A-Za-z_]/.test(c)) { let j = i; while (j < n && /[A-Za-z0-9_]/.test(src[j])) j++; toks.push({ t:'id', v:src.slice(i,j), line, s:i, e:j }); i = j; continue; }
+    if (/[0-9]/.test(c) || (c === '.' && /[0-9]/.test(src[i+1] || ''))) {
+      let j = i; let isD = false;
+      while (j < n && /[0-9]/.test(src[j])) j++;
+      if (src[j] === '.') { isD = true; j++; while (j < n && /[0-9]/.test(src[j])) j++; }
+      if ((src[j] === 'e' || src[j] === 'E') && /[0-9+\-]/.test(src[j+1] || '')) { isD = true; j++; if (src[j] === '+' || src[j] === '-') j++; while (j < n && /[0-9]/.test(src[j])) j++; }
+      const txt = src.slice(i, j); let suf = '';
+      while (j < n && /[fFlLuU]/.test(src[j])) { suf += src[j]; j++; }
+      toks.push({ t: isD ? 'dnum' : 'num', v: txt, suf: suf.toLowerCase(), line, s:i, e:j }); i = j; continue;
+    }
+    if (c === '"' || c === "'") {
+      let j = i + 1; let s = '';
+      while (j < n && src[j] !== c) {
+        if (src[j] === '\n') throw new CppError('syntax', 'نص أو حرف بدون إغلاق', line);
+        if (src[j] === '\\') { j++; const e = src[j]; s += e === 'n' ? '\n' : e === 't' ? '\t' : e === '0' ? '\0' : e === 'r' ? '\r' : e; j++; }
+        else { s += src[j]; j++; }
+      }
+      if (j >= n) throw new CppError('syntax', 'نص أو حرف بدون إغلاق', line);
+      j++; toks.push({ t: c === '"' ? 'str' : 'chr', v: s, line, s:i, e:j }); i = j; continue;
+    }
+    const t3 = src.substr(i, 3), t2 = src.substr(i, 2);
+    if (ops3.includes(t3)) { toks.push({ t:'op', v:t3, line, s:i, e:i+3 }); i += 3; continue; }
+    if (ops2.includes(t2)) { toks.push({ t:'op', v:t2, line, s:i, e:i+2 }); i += 2; continue; }
+    toks.push({ t:'op', v:c, line, s:i, e:i+1 }); i++;
+  }
+  toks.push({ t:'eof', v:'<eof>', line, s:n, e:n });
+  return toks;
+}
+
+/* ---------------- parser ---------------- */
+function parse(src) {
+  const toks = tokenize(src); let p = 0;
+  const peek = (k = 0) => toks[Math.min(p + k, toks.length - 1)];
+  const err = (m, tk) => { throw new CppError('syntax', m, (tk || peek()).line); };
+  const isOp = (v, k = 0) => peek(k).t === 'op' && peek(k).v === v;
+  const isId = (v, k = 0) => peek(k).t === 'id' && peek(k).v === v;
+  const expectOp = (v) => { if (!isOp(v)) { const prevLine = p > 0 ? toks[p-1].line : peek().line; err(`متوقع '${v}' لكن لقيت '${peek().v}'` + (v === ';' ? ' (هل نسيت ; ؟)' : ''), (v === ';' || v === ')' || v === '}') && p > 0 ? toks[p-1] : peek()); } return toks[p++]; };
+  const acceptOp = (v) => { if (isOp(v)) { p++; return true; } return false; };
+  const textOf = (a, b) => src.slice(a, b).replace(/\s+/g, ' ').trim();
+  function isTypeStart() {
+    const t = peek();
+    if (t.t !== 'id') return false;
+    if (t.v === 'std' && isOp('::', 1)) return peek(2).t === 'id' && KW_TYPES.has(peek(2).v);
+    return KW_TYPES.has(t.v);
+  }
+  function parseType() {
+    let words = []; let isConst = false;
+    while (peek().t === 'id') {
+      let v = peek().v;
+      if (v === 'std' && isOp('::', 1)) { p += 2; continue; }
+      if (v === 'const') { isConst = true; p++; continue; }
+      if (KW_TYPES.has(v)) { words.push(v); p++; continue; }
+      break;
+    }
+    const w = words.join(' ');
+    let t;
+    const uns = words.includes('unsigned');
+    const longs = words.filter(x => x === 'long').length;
+    if (words.includes('string')) t = 'string';
+    else if (words.includes('double')) t = 'double';
+    else if (words.includes('float')) t = 'float';
+    else if (words.includes('char')) t = 'char';
+    else if (words.includes('bool')) t = 'bool';
+    else if (words.includes('void')) t = 'void';
+    else if (words.includes('auto')) t = 'auto';
+    else if (words.includes('size_t')) t = 'ull';
+    else if (words.includes('short')) t = 'short';
+    else if (longs >= 1) t = uns ? 'ull' : 'long';
+    else if (uns) t = 'uint';
+    else t = 'int';
+    return { t, isConst };
+  }
+  function node(type, tk, extra) { return Object.assign({ k: type, line: tk.line }, extra); }
+
+  /* expressions */
+  function parseExpr() { return parseAssign(); }
+  function parseAssign() {
+    const start = peek();
+    const lhs = parseTernary();
+    const t = peek();
+    if (t.t === 'op' && ['=','+=','-=','*=','/=','%=','&=','|=','^=','<<=','>>='].includes(t.v)) {
+      p++; const rhs = parseAssign();
+      return node('assign', t, { op: t.v, l: lhs, r: rhs, s: start.s, e: toks[p-1].e });
+    }
+    return lhs;
+  }
+  function parseTernary() {
+    const start = peek();
+    const c = parseBin(0);
+    if (isOp('?')) { const t = toks[p++]; const a = parseAssign(); expectOp(':'); const b = parseAssign(); return node('cond', t, { c, a, b, s: start.s, e: toks[p-1].e }); }
+    return c;
+  }
+  const PREC = [['||'],['&&'],['|'],['^'],['&'],['==','!='],['<','>','<=','>='],['<<','>>'],['+','-'],['*','/','%']];
+  function parseBin(lv) {
+    if (lv >= PREC.length) return parseUnary();
+    const start = peek();
+    let l = parseBin(lv + 1);
+    while (peek().t === 'op' && PREC[lv].includes(peek().v)) {
+      const t = toks[p++]; const r = parseBin(lv + 1);
+      l = node('bin', t, { op: t.v, l, r, s: start.s, e: toks[p-1].e });
+    }
+    return l;
+  }
+  function parseUnary() {
+    const t = peek(); const start = t;
+    if (t.t === 'op' && ['!','-','+','~'].includes(t.v)) { p++; const e = parseUnary(); return node('un', t, { op: t.v, e, s: t.s, e2: toks[p-1].e }); }
+    if (t.t === 'op' && (t.v === '++' || t.v === '--')) { p++; const e = parseUnary(); return node('pre', t, { op: t.v, e, s: t.s, e2: toks[p-1].e }); }
+    if (t.t === 'id' && t.v === 'sizeof') {
+      p++; expectOp('('); let e;
+      if (isTypeStart()) { const ty = parseType(); e = { k: 'typesz', t: ty.t, line: t.line }; } else e = parseExpr();
+      expectOp(')'); return node('sizeof', t, { e });
+    }
+    if (t.t === 'id' && ['static_cast','const_cast'].includes(t.v) && isOp('<', 1)) {
+      p += 2; const ty = parseType(); expectOp('>'); expectOp('('); const e = parseExpr(); expectOp(')');
+      return node('cast', t, { to: ty.t, e, s: t.s, e2: toks[p-1].e });
+    }
+    if (t.t === 'op' && t.v === '(' && peek(1).t === 'id' && KW_TYPES.has(peek(1).v) && (isOp(')', 2) || peek(2).t === 'id')) {
+      // C-style cast
+      const save = p; p++; const ty = parseType();
+      if (isOp(')')) { p++; const e = parseUnary(); return node('cast', t, { to: ty.t, e, s: t.s, e2: toks[p-1].e }); }
+      p = save;
+    }
+    return parsePostfix();
+  }
+  function parsePostfix() {
+    const start = peek();
+    let e = parsePrimary();
+    for (;;) {
+      const t = peek();
+      if (t.t === 'op' && t.v === '[') { p++; const idx = parseExpr(); expectOp(']'); e = node('index', t, { a: e, i: idx, s: start.s, e2: toks[p-1].e }); }
+      else if (t.t === 'op' && t.v === '(' && e.k === 'id') { p++; const args = parseArgs(); e = node('call', t, { name: e.name, args, s: start.s, e2: toks[p-1].e }); }
+      else if (t.t === 'op' && t.v === '.') {
+        p++; const m = peek(); if (m.t !== 'id') err('متوقع اسم بعد النقطة'); p++;
+        if (isOp('(')) { p++; const args = parseArgs(); e = node('mcall', m, { obj: e, name: m.v, args, s: start.s, e2: toks[p-1].e }); }
+        else err('عضو غير مدعوم: ' + m.v, m);
+      }
+      else if (t.t === 'op' && (t.v === '++' || t.v === '--')) { p++; e = node('post', t, { op: t.v, e, s: start.s, e2: toks[p-1].e }); }
+      else break;
+    }
+    return e;
+  }
+  function parseArgs() {
+    const args = [];
+    if (acceptOp(')')) return args;
+    for (;;) { args.push(parseAssign()); if (acceptOp(',')) continue; expectOp(')'); break; }
+    return args;
+  }
+  function parsePrimary() {
+    const t = peek();
+    if (t.t === 'num') { p++; const big = BigInt(t.v); const long = t.suf.includes('l') || big > 2147483647n; const uns = t.suf.includes('u'); return node('lit', t, { ty: long ? (uns ? 'ull' : 'long') : (uns ? 'uint' : 'int'), v: big, s: t.s, e2: t.e }); }
+    if (t.t === 'dnum') { p++; return node('lit', t, { ty: 'double', v: parseFloat(t.v), s: t.s, e2: t.e }); }
+    if (t.t === 'chr') { p++; if (t.v.length !== 1) err('حرف (char) لازم يكون حرف واحد', t); return node('lit', t, { ty: 'char', v: BigInt(t.v.charCodeAt(0)), s: t.s, e2: t.e }); }
+    if (t.t === 'str') { p++; let s = t.v; while (peek().t === 'str') { s += peek().v; p++; } return node('lit', t, { ty: 'string', v: s, s: t.s, e2: toks[p-1].e }); }
+    if (t.t === 'op' && t.v === '(') { p++; const e = parseExpr(); expectOp(')'); return Object.assign({}, e, { paren: true }); }
+    if (t.t === 'id') {
+      if (t.v === 'true' || t.v === 'false') { p++; return node('lit', t, { ty: 'bool', v: t.v === 'true' ? 1n : 0n, s: t.s, e2: t.e }); }
+      if (t.v === 'std' && isOp('::', 1)) { p += 2; return parsePrimary(); }
+      p++;
+      if (isOp('::') && t.v === 'string' && peek(1).v === 'npos') { p += 2; return node('npos', t, {}); }
+      if (KW_TYPES.has(t.v) && isOp('(')) { // functional cast int(x)
+        p++; const e = parseExpr(); expectOp(')'); const ty = t.v === 'string' ? 'string' : t.v === 'double' ? 'double' : t.v === 'char' ? 'char' : t.v === 'bool' ? 'bool' : 'int';
+        return node('cast', t, { to: ty, e, s: t.s, e2: toks[p-1].e });
+      }
+      return node('id', t, { name: t.v, s: t.s, e2: t.e });
+    }
+    err(`شي غير متوقع: '${t.v === '<eof>' ? 'نهاية الملف' : t.v}'`);
+  }
+
+  /* statements */
+  function parseBlock() {
+    const open = expectOp('{'); const body = [];
+    while (!isOp('}')) { if (peek().t === 'eof') err('ناقص } لإغلاق القوس المعقوص', open); body.push(parseStmt()); }
+    p++; return node('block', open, { body });
+  }
+  function parseDeclRest(ty, tk) {
+    const decls = [];
+    for (;;) {
+      const refTk = peek(); let isRef = false;
+      if (isOp('&')) { p++; isRef = true; }
+      const nameTk = peek(); if (nameTk.t !== 'id') err('متوقع اسم متغير'); p++;
+      const dims = [];
+      while (isOp('[')) { p++; if (isOp(']')) { dims.push(null); p++; } else { dims.push(parseExpr()); expectOp(']'); } }
+      let init = null;
+      if (isOp('=')) { p++; if (isOp('{')) init = parseInitList(); else init = parseAssign(); }
+      else if (isOp('{') && !dims.length) { init = parseInitList(); }
+      else if (isOp('(') && !dims.length && ty.t !== 'void') { p++; init = parseExpr(); expectOp(')'); }
+      decls.push({ name: nameTk.v, dims, init, isRef, line: nameTk.line });
+      if (acceptOp(',')) continue; break;
+    }
+    return decls;
+  }
+  function parseInitList() {
+    const open = expectOp('{'); const items = [];
+    if (acceptOp('}')) return node('initlist', open, { items });
+    for (;;) { if (isOp('{')) items.push(parseInitList()); else items.push(parseAssign()); if (acceptOp(',')) { if (isOp('}')) { p++; break; } continue; } expectOp('}'); break; }
+    return node('initlist', open, { items });
+  }
+  function parseStmt() {
+    const t = peek();
+    if (t.t === 'op' && t.v === '{') return parseBlock();
+    if (t.t === 'op' && t.v === ';') { p++; return node('empty', t, {}); }
+    if (t.t === 'id') {
+      if (t.v === 'using' || t.v === 'typedef') { while (!isOp(';') && peek().t !== 'eof') p++; p++; return node('empty', t, {}); }
+      if (t.v === 'if') return parseIf();
+      if (t.v === 'for') return parseFor();
+      if (t.v === 'while') { p++; expectOp('('); const cs = peek(); const c = parseExpr(); expectOp(')'); const body = parseStmt(); return node('while', t, { c, body, cline: cs.line }); }
+      if (t.v === 'do') { p++; const body = parseStmt(); if (!isId('while')) err("متوقع while بعد جسم do"); const wt = toks[p++]; expectOp('('); const c = parseExpr(); expectOp(')'); expectOp(';'); return node('dowhile', t, { c, body, wline: wt.line }); }
+      if (t.v === 'switch') return parseSwitch();
+      if (t.v === 'break') { p++; expectOp(';'); return node('break', t, {}); }
+      if (t.v === 'continue') { p++; expectOp(';'); return node('continue', t, {}); }
+      if (t.v === 'return') { p++; let e = null; if (!isOp(';')) e = parseExpr(); expectOp(';'); return node('return', t, { e }); }
+      if (isTypeStart()) {
+        const save = p; const ty = parseType();
+        // function definition?
+        if (peek().t === 'id' && isOp('(', 1) && !this_inFunc) {
+          const nm = peek(); p++;
+          // could be a function def or a ctor-style init: lookahead for type after '('
+          if (isOp(')', 1) || (peek(1).t === 'id' && KW_TYPES.has(peek(1).v)) || peek(1).t === 'op' && peek(1).v === ')') {
+            p++; const params = []; // '('
+            if (!acceptOp(')')) for (;;) { const pt = parseType(); let ref = false; if (acceptOp('&')) ref = true; const pn = peek(); if (pn.t !== 'id') err('متوقع اسم وسيط'); p++; let arr = false; while (isOp('[')) { p++; if (!isOp(']')) parseExpr(); expectOp(']'); arr = true; } params.push({ ty: pt.t, name: pn.v, ref, arr }); if (acceptOp(',')) continue; expectOp(')'); break; }
+            if (isOp(';')) { p++; return node('empty', t, {}); }
+            const body = parseBlock(); return node('funcdef', t, { rt: ty.t, name: nm.v, params, body });
+          }
+          p--; // not a function
+        }
+        const decls = parseDeclRest(ty, t); expectOp(';');
+        return node('decl', t, { ty: ty.t, isConst: ty.isConst, decls, s: t.s, e2: toks[p-1].e });
+      }
+    }
+    const e = parseExpr(); const semi = peek();
+    if (!isOp(';')) err(`متوقع ';' لكن لقيت '${semi.v}' (هل نسيت ; ؟)`, toks[p-1]);
+    p++; return node('expr', t, { e, s: t.s, e2: toks[p-1].e });
+  }
+  let this_inFunc = false;
+  function parseIf() {
+    const t = toks[p++]; expectOp('('); const c = parseExpr(); expectOp(')');
+    const a = parseStmt(); let b = null;
+    if (isId('else')) { const et = toks[p++]; b = parseStmt(); return node('if', t, { c, a, b, eline: et.line }); }
+    return node('if', t, { c, a, b });
+  }
+  function parseFor() {
+    const t = toks[p++]; expectOp('(');
+    // range-for?
+    if (isTypeStart()) {
+      const save = p; const ty = parseType(); let isRef = false; if (acceptOp('&')) isRef = true;
+      if (peek().t === 'id' && isOp(':', 1)) {
+        const nm = peek().v; p += 2; const coll = parseExpr(); expectOp(')'); const body = parseStmt();
+        return node('rangefor', t, { ty: ty.t, isRef, name: nm, coll, body });
+      }
+      p = save;
+    }
+    let init = null;
+    if (!isOp(';')) {
+      if (isTypeStart()) { const st = peek(); const ty = parseType(); const decls = parseDeclRest(ty, st); init = node('decl', st, { ty: ty.t, decls, s: st.s, e2: toks[p-1].e }); }
+      else { const st = peek(); const e = parseExpr(); init = node('expr', st, { e, s: st.s, e2: toks[p-1].e }); }
+    }
+    expectOp(';');
+    let c = null; if (!isOp(';')) c = parseExpr(); expectOp(';');
+    let upd = null; if (!isOp(')')) upd = parseExpr(); expectOp(')');
+    const body = parseStmt();
+    return node('for', t, { init, c, upd, body });
+  }
+  function parseSwitch() {
+    const t = toks[p++]; expectOp('('); const e = parseExpr(); expectOp(')'); expectOp('{');
+    const cases = []; let cur = null;
+    while (!isOp('}')) {
+      if (peek().t === 'eof') err('ناقص } لإغلاق switch', t);
+      if (isId('case')) { const ct = toks[p++]; const v = parseTernary(); expectOp(':'); cur = { v, body: [], line: ct.line }; cases.push(cur); }
+      else if (isId('default')) { const ct = toks[p++]; expectOp(':'); cur = { v: null, body: [], line: ct.line, def: true }; cases.push(cur); }
+      else { if (!cur) err('لازم case أو default داخل switch'); cur.body.push(parseStmt()); }
+    }
+    p++; return node('switch', t, { e, cases });
+  }
+  const prog = [];
+  while (peek().t !== 'eof') {
+    if (isId('int') && isId('main', 1) && isOp('(', 2)) {
+      p += 3; while (!isOp(')')) p++; p++;
+      const b = parseBlock(); prog.push(node('main', b, { body: b }));
+    } else prog.push(parseStmt());
+  }
+  return { prog, src };
+}
+
+/* ---------------- values ---------------- */
+function mkInt(t, v) { const d = INT_T[t]; return { t, v: d.s ? BigInt.asIntN(d.b, BigInt(v)) : BigInt.asUintN(d.b, BigInt(v)) }; }
+const mkD = (v) => ({ t: 'double', v });
+const mkS = (v) => ({ t: 'string', v });
+const mkB = (b) => ({ t: 'bool', v: b ? 1n : 0n });
+const isInt = (x) => INT_T[x.t] !== undefined;
+function toNum(x) { if (x.t === 'double') return x.v; if (isInt(x)) return Number(x.v); throw new CppError('runtime', 'قيمة غير رقمية'); }
+function convert(val, to, line) {
+  if (to === 'auto') return val;
+  if (to === 'string') { if (val.t === 'string') return val; throw new CppError('syntax', 'ما بنقدر نحول رقم/حرف إلى string بهالشكل', line); }
+  if (val.t === 'string') throw new CppError('syntax', 'ما بنقدر نحط string داخل متغير من نوع ' + to, line);
+  if (to === 'double') return mkD(toNum(val));
+  if (to === 'float') return mkD(Math.fround(toNum(val)));
+  if (to === 'bool') return mkB(val.t === 'double' ? val.v !== 0 : val.v !== 0n);
+  if (val.t === 'double') { if (!isFinite(val.v)) return mkInt(to, 0n); return mkInt(to, BigInt(Math.trunc(val.v))); }
+  return mkInt(to, val.v);
+}
+const defaultOf = (ty) => ty === 'string' ? mkS('') : ty === 'double' || ty === 'float' ? Object.assign(mkD(0), { uninit: true }) : Object.assign(mkInt(ty, 0n), { uninit: true });
+function fmtG(v, prec) {
+  if (v === 0) return Object.is(v, -0) ? '-0' : '0';
+  if (!isFinite(v)) return isNaN(v) ? 'nan' : (v < 0 ? '-inf' : 'inf');
+  const exp = Math.floor(Math.log10(Math.abs(v)));
+  let e = Number(v.toExponential(prec - 1).split('e')[1]);
+  if (e < -4 || e >= prec) {
+    let m = v.toExponential(prec - 1); let [mant, ex] = m.split('e');
+    if (mant.indexOf('.') >= 0) mant = mant.replace(/0+$/, '').replace(/\.$/, '');
+    const sign = ex[0] === '-' ? '-' : '+'; let ed = ex.replace(/[+-]/, ''); if (ed.length < 2) ed = '0' + ed;
+    return mant + 'e' + sign + ed;
+  }
+  let s = v.toFixed(Math.max(0, prec - 1 - e));
+  if (s.indexOf('.') >= 0) s = s.replace(/0+$/, '').replace(/\.$/, '');
+  return s;
+}
+
+/* ---------------- interpreter ---------------- */
+class Brk { } class Cnt { } class Ret { constructor(v) { this.v = v; } }
+function run(src, opts) {
+  opts = opts || {};
+  const input = opts.input || ''; let inPos = 0;
+  const maxSteps = opts.maxSteps || 300000; let steps = 0;
+  const trace = !!opts.trace; const maxTrace = opts.maxTrace || 400; const tsteps = [];
+  let out = ''; const fl = { fixed: false, prec: 6, width: 0, left: false, boolalpha: false };
+  let ast;
+  try { ast = parse(src); } catch (e) { if (e instanceof CppError) return { ok: false, out: '', error: e }; throw e; }
+  const lines = src.split('\n');
+  const funcs = {}; const gScope = { vars: new Map(), order: [] }; let scopes = [gScope];
+  const cinObj = { t: 'cin' }, coutObj = { t: 'cout' };
+  function lookup(name, line) {
+    for (let i = scopes.length - 1; i >= 0; i--) { const c = scopes[i].vars.get(name); if (c) return c; }
+    throw new CppError('syntax', `المتغير '${name}' غير معرّف (ما انكتب تعريفه قبل)`, line);
+  }
+  function declare(name, cell) { const sc = scopes[scopes.length - 1]; if (sc.vars.has(name) && scopes.length > 1) { /* redeclaration */ throw new CppError('syntax', `المتغير '${name}' معرّف مرتين بنفس المكان`, cell.line); } sc.vars.set(name, cell); sc.order.push(name); }
+  const push = () => scopes.push({ vars: new Map(), order: [] }); const pop = () => scopes.pop();
+  function tick(line) { if (++steps > maxSteps) throw new CppError('runtime', 'البرنامج لف أكثر من اللازم: غالبا حلقة لا نهائية (infinite loop)', line); }
+
+  /* display */
+  function disp(val) {
+    if (val.t === 'string') return JSON.stringify(val.v).replace(/\\u0000/g, '\\0');
+    if (val.t === 'double') return fmtG(val.v, 6);
+    if (val.t === 'char') { const c = Number(val.v); return `'${c >= 32 && c < 127 ? String.fromCharCode(c) : '\\' + c}'`; }
+    if (val.t === 'bool') return val.v ? 'true' : 'false';
+    return String(val.v);
+  }
+  function dispCell(c) {
+    if (c.arr) { // array
+      if (c.dims.length === 1) return c.cells.map(x => x.val.uninit ? '?' : disp(x.val));
+      const [r, cc] = c.dims; const rows = []; for (let i = 0; i < r; i++) rows.push(c.cells.slice(i * cc, (i + 1) * cc).map(x => x.val.uninit ? '?' : disp(x.val))); return rows;
+    }
+    return c.val.uninit ? '?' : disp(c.val);
+  }
+  function snapshot() {
+    const vars = [];
+    for (let i = 1; i < scopes.length; i++) for (const nm of scopes[i].order) { const c = scopes[i].vars.get(nm); vars.push({ n: nm, t: c.arr ? c.et + '[]' : c.ty, v: dispCell(c), arr: !!c.arr, str: !c.arr && c.val.t === 'string' }); }
+    // include globals (scope 0) too
+    const g = []; for (const nm of scopes[0].order) { const c = scopes[0].vars.get(nm); g.push({ n: nm, t: c.arr ? c.et + '[]' : c.ty, v: dispCell(c), arr: !!c.arr, str: !c.arr && c.val.t === 'string' }); }
+    return g.concat(vars);
+  }
+  function step(line, note, extra) {
+    if (!trace || tsteps.length >= maxTrace) return;
+    tsteps.push(Object.assign({ line, vars: snapshot(), out, note }, extra || {}));
+  }
+  /* expression to string with values (for conditions) */
+  function showVal(n) {
+    if (n.k === 'lit') return n.ty === 'string' ? JSON.stringify(n.v) : n.ty === 'char' ? `'${String.fromCharCode(Number(n.v))}'` : n.ty === 'bool' ? (n.v ? 'true' : 'false') : String(n.v);
+    if (n.k === 'id') { const c = lookupSafe(n.name); if (c && !c.arr) return c.val.uninit ? '?' : disp(c.val); return n.name; }
+    if (n.k === 'bin') { const s = showVal(n.l) + ' ' + n.op + ' ' + showVal(n.r); return n.paren ? '(' + s + ')' : s; }
+    if (n.k === 'un') return n.op + showVal(n.e);
+    if (n.k === 'index' || n.k === 'mcall' || n.k === 'call' || n.k === 'cast') { try { return disp(ev(n)); } catch (e) { return srcOf(n); } }
+    return srcOf(n);
+  }
+  function lookupSafe(name) { for (let i = scopes.length - 1; i >= 0; i--) { const c = scopes[i].vars.get(name); if (c) return c; } return null; }
+  function srcOf(n) { return src.slice(n.s, n.e2 !== undefined ? n.e2 : n.e).replace(/\s+/g, ' ').trim(); }
+  const TF = (b) => b ? 'صح ✓' : 'خطأ ✗';
+  function truth(v) { if (v.t === 'cin') return !cinFail; if (v.t === 'double') return v.v !== 0; if (v.t === 'string') throw new CppError('syntax', 'ما بنستخدم string كشرط', 0); return v.v !== 0n; }
+  let cinFail = false;
+
+  /* cout writer */
+  function emit(val) {
+    let s;
+    if (val.t === 'string') s = val.v;
+    else if (val.t === 'char') s = String.fromCharCode(Number(val.v));
+    else if (val.t === 'bool') s = fl.boolalpha ? (val.v ? 'true' : 'false') : (val.v ? '1' : '0');
+    else if (val.t === 'double') s = fl.fixed ? (isFinite(val.v) ? val.v.toFixed(fl.prec) : fmtG(val.v, 6)) : fmtG(val.v, fl.prec || 1);
+    else s = String(val.v);
+    if (fl.width > s.length) s = fl.left ? s + ' '.repeat(fl.width - s.length) : ' '.repeat(fl.width - s.length) + s;
+    fl.width = 0; out += s;
+  }
+
+  /* arithmetic */
+  function rank(t) { return t === 'ull' ? 4 : t === 'long' ? 3 : t === 'uint' ? 2 : 1; }
+  function promote(a, b) { const ra = rank(a.t), rb = rank(b.t); const r = Math.max(ra, rb); return r === 4 ? 'ull' : r === 3 ? 'long' : r === 2 ? 'uint' : 'int'; }
+  function binop(op, a, b, line) {
+    if (a.t === 'string' || b.t === 'string') {
+      if (a.t === 'string' && b.t === 'string') {
+        if (op === '+') return mkS(a.v + b.v);
+        const c = a.v < b.v ? -1 : a.v > b.v ? 1 : 0;
+        switch (op) { case '==': return mkB(c === 0); case '!=': return mkB(c !== 0); case '<': return mkB(c < 0); case '>': return mkB(c > 0); case '<=': return mkB(c <= 0); case '>=': return mkB(c >= 0); }
+      }
+      if (op === '+' && a.t === 'string' && b.t === 'char') return mkS(a.v + String.fromCharCode(Number(b.v)));
+      if (op === '+' && a.t === 'char' && b.t === 'string') return mkS(String.fromCharCode(Number(a.v)) + b.v);
+      throw new CppError('syntax', `العملية ${op} ما بتصح بين string ورقم. استخدم to_string أو char`, line);
+    }
+    if (op === '&&') return mkB(truth(a) && truth(b));
+    if (op === '||') return mkB(truth(a) || truth(b));
+    if (a.t === 'double' || b.t === 'double') {
+      const x = toNum(a), y = toNum(b);
+      switch (op) {
+        case '+': return mkD(x + y); case '-': return mkD(x - y); case '*': return mkD(x * y);
+        case '/': return mkD(x / y);
+        case '%': throw new CppError('syntax', 'العامل % ما بشتغل مع double (فقط مع int)', line);
+        case '<': return mkB(x < y); case '>': return mkB(x > y); case '<=': return mkB(x <= y); case '>=': return mkB(x >= y); case '==': return mkB(x === y); case '!=': return mkB(x !== y);
+      }
+    }
+    const t = promote(a, b); const ca = mkInt(t, a.v).v, cb = mkInt(t, b.v).v;
+    switch (op) {
+      case '+': return mkInt(t, ca + cb); case '-': return mkInt(t, ca - cb); case '*': return mkInt(t, ca * cb);
+      case '/': if (cb === 0n) throw new CppError('runtime', 'قسمة على صفر (division by zero)', line); return mkInt(t, ca / cb);
+      case '%': if (cb === 0n) throw new CppError('runtime', 'باقي القسمة على صفر (modulus by zero)', line); return mkInt(t, ca % cb);
+      case '<': return mkB(ca < cb); case '>': return mkB(ca > cb); case '<=': return mkB(ca <= cb); case '>=': return mkB(ca >= cb); case '==': return mkB(ca === cb); case '!=': return mkB(ca !== cb);
+      case '&': return mkInt(t, ca & cb); case '|': return mkInt(t, ca | cb); case '^': return mkInt(t, ca ^ cb);
+      case '<<': return mkInt(t, ca << cb); case '>>': return mkInt(t, ca >> cb);
+    }
+    throw new CppError('syntax', 'عملية غير مدعومة ' + op, line);
+  }
+
+  /* lvalues */
+  function lval(n) {
+    if (n.k === 'id') { const c = lookup(n.name, n.line); if (c.arr) throw new CppError('syntax', `'${n.name}' مصفوفة، لازم نتعامل مع عناصرها [i]`, n.line); return { get: () => readCell(c, n), set: (v) => { c.val = convert(v, c.ty, n.line); }, cell: c }; }
+    if (n.k === 'index') {
+      // array element or string char
+      const base = n.a;
+      if (base.k === 'id') {
+        const c = lookup(base.name, base.line);
+        if (c.arr) { const idx = evIndex(n.i, c.dims[0], n.line); const cell = c.dims.length === 1 ? c.cells[idx] : null; if (c.dims.length === 1) return { get: () => readCell(cell, n), set: (v) => { cell.val = convert(v, cell.ty, n.line); }, cell }; throw new CppError('syntax', `المصفوفة '${base.name}' ثنائية الأبعاد: لازم [i][j]`, n.line); }
+        if (c.val.t === 'string') { const idx = Number(toI(ev(n.i))); return { get: () => { if (idx < 0 || idx >= c.val.v.length) { if (idx === c.val.v.length) return mkInt('char', 0n); throw new CppError('runtime', `الفهرس ${idx} خارج حدود النص (طوله ${c.val.v.length})`, n.line); } return mkInt('char', BigInt(c.val.v.charCodeAt(idx))); }, set: (v) => { if (idx < 0 || idx >= c.val.v.length) throw new CppError('runtime', `الفهرس ${idx} خارج حدود النص`, n.line); const ch = String.fromCharCode(Number(toI(v).v)); c.val = mkS(c.val.v.slice(0, idx) + ch + c.val.v.slice(idx + 1)); } }; }
+        throw new CppError('syntax', `'${base.name}' مش مصفوفة ولا نص`, n.line);
+      }
+      if (base.k === 'index' && base.a.k === 'id') {
+        const c = lookup(base.a.name, base.line); if (!c.arr || c.dims.length !== 2) throw new CppError('syntax', 'المصفوفة مش ثنائية الأبعاد', n.line);
+        const i = evIndex(base.i, c.dims[0], n.line), j = evIndex(n.i, c.dims[1], n.line); const cell = c.cells[i * c.dims[1] + j];
+        return { get: () => readCell(cell, n), set: (v) => { cell.val = convert(v, cell.ty, n.line); }, cell };
+      }
+    }
+    throw new CppError('syntax', 'الطرف الأيسر لازم يكون متغير أو عنصر مصفوفة', n.line);
+  }
+  const toI = (v) => { if (v.t === 'double') return mkInt('long', BigInt(Math.trunc(v.v))); if (v.t === 'string') throw new CppError('syntax', 'الفهرس لازم يكون رقم'); return v; };
+  function evIndex(en, size, line) { const v = toI(ev(en)); const i = Number(v.v); if (i < 0 || i >= size) throw new CppError('runtime', `فهرس خارج حدود المصفوفة: [${i}] والمصفوفة حجمها ${size} (الفهارس من 0 إلى ${size - 1})`, line); return i; }
+  function readCell(c, n) { if (c.val.uninit) throw new CppError('runtime', `المتغير '${n.name || (n.a && n.a.name) || ''}' لسا ما انحطت فيه قيمة (uninitialized). النتيجة بتكون عشوائية!`, n.line); return c.val; }
+
+  /* expression eval */
+  function ev(n) {
+    switch (n.k) {
+      case 'lit': return n.ty === 'string' ? mkS(n.v) : n.ty === 'double' ? mkD(n.v) : mkInt(n.ty, n.v);
+      case 'npos': return Object.assign(mkInt('ull', -1n), { npos: true });
+      case 'id': { if (n.name === 'cin') return cinObj; if (n.name === 'cout' || n.name === 'cerr') return coutObj; if (['endl', 'fixed', 'left', 'right', 'boolalpha'].includes(n.name) && !lookupSafe(n.name)) return { t: 'manip', name: n.name }; const c = lookup(n.name, n.line); if (c.arr) throw new CppError('syntax', `'${n.name}' مصفوفة: ما بنطبعها/نستخدمها كاملة، لازم عنصر عنصر`, n.line); return readCell(c, n); }
+      case 'bin': {
+        if (n.op === '<<' || n.op === '>>') { const l = ev(n.l); if (l.t === 'cout' && n.op === '<<') { const r = ev(n.r); streamOut(r); return l; } if (l.t === 'cin' && n.op === '>>') { streamIn(n.r); return l; } }
+        if (n.op === '&&') { const a = ev(n.l); if (!truth(a)) return mkB(false); return mkB(truth(ev(n.r))); }
+        if (n.op === '||') { const a = ev(n.l); if (truth(a)) return mkB(true); return mkB(truth(ev(n.r))); }
+        const a = ev(n.l), b = ev(n.r); return binop(n.op, a, b, n.line);
+      }
+      case 'un': { const v = ev(n.e); if (n.op === '!') return mkB(!truth(v)); if (n.op === '-') return v.t === 'double' ? mkD(-v.v) : mkInt(promote(v, v), -v.v); if (n.op === '+') return v; return mkInt(promote(v, v), ~v.v); }
+      case 'cond': return truth(ev(n.c)) ? ev(n.a) : ev(n.b);
+      case 'cast': { const v = ev(n.e); if (n.to === 'string' && v.t !== 'string') throw new CppError('syntax', 'تحويل غير مدعوم إلى string', n.line); return convert(v, n.to, n.line); }
+      case 'sizeof': { if (n.e.k === 'typesz') return mkInt('ull', BigInt(sizeOfType(n.e.t))); if (n.e.k === 'id') { const c = lookupSafe(n.e.name); if (c && c.arr) return mkInt('ull', BigInt(c.cells.length * sizeOfType(c.et))); } if (n.e.k === 'index' && n.e.a.k === 'id') { const c = lookupSafe(n.e.a.name); if (c && c.arr) return mkInt('ull', BigInt(sizeOfType(c.et))); } const v = ev(n.e); return mkInt('ull', BigInt(v.t === 'double' ? 8 : v.t === 'string' ? 32 : INT_T[v.t].b / 8)); }
+      case 'assign': {
+        const lv = lval(n.l); let nv;
+        if (n.op === '=') { nv = ev(n.r); if (nv.t === 'cin' || nv.t === 'cout') throw new CppError('syntax', 'ما بنخزن هالشي بمتغير', n.line); }
+        else { const cur = lvGetRaw(lv); const r = ev(n.r); nv = binop(n.op.slice(0, -1), cur, r, n.line); }
+        lv.set(nv); lv.cell && (lv.cell.val.uninit = false); return lvGetRaw(lv);
+      }
+      case 'pre': case 'post': {
+        const lv = lval(n.e); const cur = lv.get(); const one = mkInt('int', 1n);
+        const nv = binop(n.op === '++' ? '+' : '-', cur, one, n.line); lv.set(nv); return n.k === 'pre' ? lvGetRaw(lv) : cur;
+      }
+      case 'index': { const base = n.a; if (base.k === 'id') { const c = lookup(base.name, base.line); if (c.arr && c.dims.length === 2) throw new CppError('syntax', `المصفوفة '${base.name}' ثنائية: لازم [i][j]`, n.line); } return lval(n).get(); }
+      case 'mcall': return mcall(n);
+      case 'call': return callFn(n);
+      case 'initlist': throw new CppError('syntax', 'قائمة قيم {...} بمكان غير مسموح', n.line);
+      default: throw new CppError('syntax', 'تعبير غير مدعوم: ' + n.k, n.line);
+    }
+  }
+  function lvGetRaw(lv) { if (lv.cell) return lv.cell.val; return lv.get(); }
+  function sizeOfType(t) { return t === 'double' ? 8 : t === 'float' ? 4 : t === 'string' ? 32 : t === 'bool' ? 1 : INT_T[t].b / 8; }
+  function streamOut(r) {
+    if (r.t === 'manip') { if (r.name === 'endl') out += '\n'; else if (r.name === 'fixed') fl.fixed = true; else if (r.name === 'left') fl.left = true; else if (r.name === 'right') fl.left = false; else if (r.name === 'boolalpha') fl.boolalpha = true; return; }
+    if (r.t === 'setprec') { fl.prec = r.n; return; } if (r.t === 'setw') { fl.width = r.n; return; }
+    emit(r);
+  }
+  function readToken() { while (inPos < input.length && /\s/.test(input[inPos])) inPos++; if (inPos >= input.length) return null; let j = inPos; while (j < input.length && !/\s/.test(input[j])) j++; const tk = input.slice(inPos, j); inPos = j; return tk; }
+  function streamIn(target) {
+    const lv = lval(target); const cur = lv.cell ? lv.cell : null; const ty = cur ? cur.ty : 'string';
+    if (target.k === 'index' && target.a.k === 'id' && !cur) { throw new CppError('syntax', 'cin على حرف من نص غير مدعوم', target.line); }
+    if (ty === 'char') { while (inPos < input.length && /\s/.test(input[inPos])) inPos++; if (inPos >= input.length) { cinFail = true; return; } lv.set(mkInt('char', BigInt(input.charCodeAt(inPos)))); inPos++; if (cur) cur.val.uninit = false; return; }
+    const tk = readToken(); if (tk === null) { cinFail = true; return; }
+    if (ty === 'string') { lv.set(mkS(tk)); return; }
+    if (ty === 'double' || ty === 'float') { const f = parseFloat(tk); if (isNaN(f)) { cinFail = true; lv.set(mkD(0)); return; } lv.set(mkD(f)); if (cur) cur.val.uninit = false; return; }
+    if (!/^[+-]?\d+/.test(tk)) { cinFail = true; lv.set(mkInt(ty, 0n)); return; }
+    const m = tk.match(/^[+-]?\d+/)[0]; inPos -= tk.length - m.length; lv.set(mkInt(ty === 'bool' ? 'bool' : ty, BigInt(m))); if (cur) cur.val.uninit = false;
+  }
+  /* strings & builtins */
+  function strArg(v, line) { if (v.t === 'string') return v.v; if (v.t === 'char') return String.fromCharCode(Number(v.v)); throw new CppError('syntax', 'متوقع نص أو حرف', line); }
+  function mcall(n) {
+    const o = n.obj;
+    if (o.k === 'id' && o.name === 'cin') {
+      if (n.name === 'ignore') { const cnt = n.args[0] ? Number(toI(ev(n.args[0])).v) : 1; const dl = n.args[1] ? String.fromCharCode(Number(ev(n.args[1]).v)) : null; let k = 0; while (inPos < input.length && k < cnt) { const ch = input[inPos++]; k++; if (dl !== null && ch === dl) break; } return cinObj; }
+      if (n.name === 'fail') return mkB(cinFail); if (n.name === 'clear') { cinFail = false; return mkI0(); } if (n.name === 'get') { const ch = input[inPos++]; return mkInt('int', BigInt(ch ? ch.charCodeAt(0) : -1)); }
+      throw new CppError('syntax', 'cin.' + n.name + ' غير مدعوم', n.line);
+    }
+    if (o.k === 'id' && o.name === 'cout') { if (n.name === 'flush') return coutObj; throw new CppError('syntax', 'cout.' + n.name + ' غير مدعوم', n.line); }
+    // lvalue string var
+    let get, set;
+    if (o.k === 'id') { const c = lookup(o.name, o.line); if (c.arr) throw new CppError('syntax', 'المصفوفة ما إلها دوال أعضاء', n.line); get = () => c.val; set = (v) => { c.val = v; }; }
+    else if (o.k === 'index') { const lv = lval(o); get = () => lv.cell ? lv.cell.val : lv.get(); set = (v) => lv.set(v); }
+    else { const v = ev(o); get = () => v; set = () => { }; }
+    const s = get(); if (s.t !== 'string') throw new CppError('syntax', `'${n.name}' دالة خاصة بالنصوص (string)`, n.line);
+    const str = s.v; const a = n.args.map(ev);
+    const num = (i) => Number(toI(a[i]).v);
+    const U = (x) => mkInt('ull', BigInt(x));
+    switch (n.name) {
+      case 'length': case 'size': return U(str.length);
+      case 'empty': return mkB(str.length === 0);
+      case 'at': { const i = num(0); if (i < 0 || i >= str.length) throw new CppError('runtime', `at(${i}) خارج حدود النص (طوله ${str.length}) وبيعطي exception`, n.line); return mkInt('char', BigInt(str.charCodeAt(i))); }
+      case 'front': return mkInt('char', BigInt(str.charCodeAt(0))); case 'back': return mkInt('char', BigInt(str.charCodeAt(str.length - 1)));
+      case 'substr': { const pos = num(0); if (pos > str.length || pos < 0) throw new CppError('runtime', `substr: الموقع ${pos} أكبر من طول النص (exception)`, n.line); const len = a.length > 1 ? Number(a[1].npos ? 1e9 : toI(a[1]).v) : 1e9; return mkS(str.substr(pos, len)); }
+      case 'find': { const needle = strArg(a[0], n.line); const from = a.length > 1 ? num(1) : 0; const i = str.indexOf(needle, from); return i < 0 ? Object.assign(U(-1), { npos: true }) : U(i); }
+      case 'rfind': { const i = str.lastIndexOf(strArg(a[0], n.line)); return i < 0 ? Object.assign(U(-1), { npos: true }) : U(i); }
+      case 'push_back': set(mkS(str + strArg(a[0], n.line))); return mkI0();
+      case 'pop_back': set(mkS(str.slice(0, -1))); return mkI0();
+      case 'append': set(mkS(str + strArg(a[0], n.line))); return mkI0();
+      case 'clear': set(mkS('')); return mkI0();
+      case 'insert': { const pos = num(0); if (pos > str.length) throw new CppError('runtime', 'insert: الموقع خارج النص', n.line); set(mkS(str.slice(0, pos) + strArg(a[1], n.line) + str.slice(pos))); return mkI0(); }
+      case 'erase': { const pos = num(0); const len = a.length > 1 ? num(1) : 1e9; if (pos > str.length) throw new CppError('runtime', 'erase: الموقع خارج النص', n.line); set(mkS(str.slice(0, pos) + str.slice(pos + len))); return mkI0(); }
+      case 'replace': { const pos = num(0), len = num(1); set(mkS(str.slice(0, pos) + strArg(a[2], n.line) + str.slice(pos + len))); return mkI0(); }
+      case 'compare': { const t = strArg(a[0], n.line); return mkInt('int', BigInt(str < t ? -1 : str > t ? 1 : 0)); }
+      default: throw new CppError('syntax', `الدالة ${n.name}() غير مدعومة هون`, n.line);
+    }
+  }
+  const mkI0 = () => ({ t: 'void', v: 0n });
+  function callFn(n) {
+    const nm = n.name;
+    if (funcs[nm]) return callUser(funcs[nm], n);
+    const argv = () => n.args.map(ev);
+    const D = (x) => mkD(x);
+    switch (nm) {
+      case 'setprecision': return { t: 'setprec', n: Number(toI(ev(n.args[0])).v) };
+      case 'setw': return { t: 'setw', n: Number(toI(ev(n.args[0])).v) };
+      case 'getline': { if (n.args[0].k !== 'id' || n.args[0].name !== 'cin') throw new CppError('syntax', 'getline لازم أول وسيط cin', n.line); const lv = lval(n.args[1]); if (inPos >= input.length) { cinFail = true; return cinObj; } let j = input.indexOf('\n', inPos); let line; if (j < 0) { line = input.slice(inPos); inPos = input.length; } else { line = input.slice(inPos, j); inPos = j + 1; } lv.set(mkS(line.replace(/\r$/, ''))); return cinObj; }
+      case 'sqrt': return D(Math.sqrt(toNum(ev(n.args[0])))); case 'pow': { const a = argv(); return D(Math.pow(toNum(a[0]), toNum(a[1]))); }
+      case 'floor': return D(Math.floor(toNum(ev(n.args[0])))); case 'ceil': return D(Math.ceil(toNum(ev(n.args[0])))); case 'round': { const x = toNum(ev(n.args[0])); return D(x < 0 ? -Math.round(-x) : Math.round(x)); }
+      case 'fabs': return D(Math.abs(toNum(ev(n.args[0]))));
+      case 'abs': { const v = ev(n.args[0]); return v.t === 'double' ? D(Math.abs(v.v)) : mkInt(promote(v, v), v.v < 0n ? -v.v : v.v); }
+      case 'max': case 'min': { const a = argv(); const lt = binop('<', a[0], a[1], n.line).v === 1n; const pickFirst = nm === 'max' ? !lt : lt; const r = pickFirst ? a[0] : a[1]; if ((a[0].t === 'double') !== (a[1].t === 'double')) return D(toNum(r)); return r; }
+      case 'toupper': { const v = ev(n.args[0]); const c = Number(v.v); return mkInt('int', BigInt(c >= 97 && c <= 122 ? c - 32 : c)); }
+      case 'tolower': { const v = ev(n.args[0]); const c = Number(v.v); return mkInt('int', BigInt(c >= 65 && c <= 90 ? c + 32 : c)); }
+      case 'isalpha': case 'isdigit': case 'isalnum': case 'isupper': case 'islower': case 'isspace': case 'ispunct': { const c = Number(ev(n.args[0]).v); const ch = String.fromCharCode(c); const r = nm === 'isalpha' ? /[A-Za-z]/.test(ch) : nm === 'isdigit' ? /[0-9]/.test(ch) : nm === 'isalnum' ? /[A-Za-z0-9]/.test(ch) : nm === 'isupper' ? /[A-Z]/.test(ch) : nm === 'islower' ? /[a-z]/.test(ch) : nm === 'isspace' ? /\s/.test(ch) : /[!-\/:-@\[-`{-~]/.test(ch); return mkInt('int', r ? 1n : 0n); }
+      case 'to_string': { const v = ev(n.args[0]); return mkS(v.t === 'double' ? v.v.toFixed(6) : String(v.v)); }
+      case 'stoi': { const v = ev(n.args[0]); const m = String(v.v).trim().match(/^[+-]?\d+/); if (!m) throw new CppError('runtime', 'stoi: النص مش رقم (exception)', n.line); return mkInt('int', BigInt(m[0])); }
+      case 'stod': { const f = parseFloat(ev(n.args[0]).v); if (isNaN(f)) throw new CppError('runtime', 'stod: النص مش رقم', n.line); return D(f); }
+      case 'swap': { const l1 = lval(n.args[0]), l2 = lval(n.args[1]); const a = lvGetRaw(l1), b = lvGetRaw(l2); l1.set(b); l2.set(a); return mkI0(); }
+      case 'sort': case 'reverse': {
+        const [a0, a1] = n.args; // arr, arr+n   or s.begin(), s.end()
+        if (a0.k === 'mcall' && a0.name === 'begin') { const o = a0.obj; const lv = lval(o); const s = lvGetRaw(lv); let arr = s.v.split(''); if (nm === 'sort') arr.sort(); else arr.reverse(); lv.set(mkS(arr.join(''))); return mkI0(); }
+        if (a0.k === 'id') { const c = lookup(a0.name, a0.line); if (c.arr && c.dims.length === 1) { let cnt = c.cells.length; if (a1 && a1.k === 'bin' && a1.op === '+') cnt = Number(toI(ev(a1.r)).v); const sub = c.cells.slice(0, cnt).map(x => x.val); if (nm === 'sort') sub.sort((x, y) => toNum(x) - toNum(y)); else sub.reverse(); sub.forEach((v, i) => { c.cells[i].val = v; }); return mkI0(); } }
+        throw new CppError('syntax', nm + '() بهالشكل غير مدعومة: استخدم sort(arr, arr + n)', n.line);
+      }
+      case 'rand': return mkInt('int', 12345n);
+      case 'exit': throw new Ret(mkI0());
+      default: throw new CppError('syntax', `الدالة '${nm}' غير معرّفة أو غير مدعومة هون`, n.line);
+    }
+  }
+  let depth = 0;
+  function callUser(f, n) {
+    if (n.args.length !== f.params.length) throw new CppError('syntax', `الدالة ${f.name} بتاخد ${f.params.length} وسيط وانت أعطيتها ${n.args.length}`, n.line);
+    if (++depth > 2000) throw new CppError('runtime', 'تكرار ذاتي لا ينتهي (stack overflow)', n.line);
+    const frame = { vars: new Map(), order: [] }; const saved = scopes; scopes = [gScope, frame];
+    const argcells = [];
+    for (let i = 0; i < f.params.length; i++) {
+      const pr = f.params[i]; const a = n.args[i];
+      if (pr.arr) { const c = saved.slice().reverse().map(s => s.vars.get(a.name)).find(Boolean) || null; if (!c || !c.arr) throw new CppError('syntax', 'متوقع مصفوفة', n.line); frame.vars.set(pr.name, c); frame.order.push(pr.name); continue; }
+      if (pr.ref) { const lvScopes = scopes; scopes = saved; const lv = lval(a); scopes = lvScopes; if (!lv.cell) throw new CppError('syntax', 'مرجع (&) لازم متغير', n.line); frame.vars.set(pr.name, lv.cell); frame.order.push(pr.name); continue; }
+      const prev = scopes; scopes = saved; const v = ev(a); scopes = prev;
+      frame.vars.set(pr.name, { ty: pr.ty, val: convert(v, pr.ty, n.line) }); frame.order.push(pr.name);
+    }
+    let rv = mkI0();
+    try { execBlock(f.body.body, true); } catch (e) { if (e instanceof Ret) rv = e.v || mkI0(); else throw e; }
+    scopes = saved; depth--;
+    return f.rt === 'void' ? mkI0() : convert(rv, f.rt, n.line);
+  }
+
+  /* statements */
+  function execBlock(list, noScope) { if (!noScope) push(); try { for (const s of list) exec(s); } finally { if (!noScope) pop(); } }
+  function declVars(n) {
+    for (const d of n.decls) {
+      tick(n.line);
+      if (d.isRef) { const lv = lval(d.init); declare(d.name, lv.cell); continue; }
+      if (d.dims.length) {
+        const dims = d.dims.map((x, i) => x ? Number(toI(ev(x)).v) : null);
+        let flat = []; const initIt = d.init;
+        if (initIt) { const walk = (it) => { for (const x of it.items) { if (x.k === 'initlist') walk(x); else flat.push(x); } }; if (initIt.k === 'initlist') walk(initIt); else throw new CppError('syntax', 'تهيئة المصفوفة لازم تكون بين { }', n.line); }
+        if (dims[0] === null) { const inner = dims.length > 1 ? dims[1] : 1; dims[0] = Math.ceil(flat.length / inner); }
+        const total = dims.reduce((a, b) => a * b, 1);
+        if (total <= 0 || total > 100000) throw new CppError('runtime', 'حجم المصفوفة غير صالح', n.line);
+        if (flat.length > total) throw new CppError('syntax', 'عدد القيم أكثر من حجم المصفوفة (too many initializers)', n.line);
+        const cells = []; const ety = n.ty === 'auto' ? 'int' : n.ty;
+        for (let i = 0; i < total; i++) { const cell = { ty: ety, val: initIt ? (i < flat.length ? convert(ev(flat[i]), ety, n.line) : convert(mkInt('int', 0n), ety, n.line)) : defaultOf(ety) }; if (ety === 'string' && !initIt) cell.val = mkS(''); cells.push(cell); }
+        declare(d.name, { arr: true, et: ety, dims, cells, ty: ety });
+        step(d.line, `نعرّف المصفوفة ${d.name} حجمها ${dims.join('×')}` + (initIt ? ' ونعبيها بالقيم' : ' (القيم لسا عشوائية)'));
+        continue;
+      }
+      let val;
+      if (d.init) { val = ev(d.init); if (n.ty === 'auto') { } else val = convert(val, n.ty, n.line); }
+      else val = defaultOf(n.ty);
+      declare(d.name, { ty: n.ty === 'auto' ? val.t : n.ty, val });
+      const shown = d.init ? disp(val) : null;
+      step(d.line, d.init ? `نحجز صندوق ${d.name} ونحط فيه ${shown}.` : `نحجز صندوق ${d.name} بدون قيمة (فيه قيمة عشوائية!).`);
+    }
+  }
+  function exprNote(n) {
+    const e = n.e; if (e.k === 'assign' || e.k === 'pre' || e.k === 'post') { const t = e.k === 'assign' ? e.l : e.e; if (t.k === 'id') { const c = lookupSafe(t.name); if (c && !c.arr) return `${t.name} صارت ${disp(c.val)}.`; } if (t.k === 'index') { return `نحدّث العنصر ${srcOf(t)}.`; } }
+    return null;
+  }
+  function exec(n) {
+    switch (n.k) {
+      case 'empty': case 'funcdef': if (n.k === 'funcdef') funcs[n.name] = n; return;
+      case 'block': execBlock(n.body); return;
+      case 'decl': declVars(n); return;
+      case 'expr': {
+        tick(n.line); const before = out.length; const e = n.e;
+        let showCout = null; if (trace && e.k === 'bin' && e.op === '<<') showCout = true;
+        ev(e);
+        if (showCout) { const printed = out.slice(before); step(n.line, printed ? `نطبع: ${printed.replace(/\n/g, '↵') || '(سطر جديد)'}` : 'نطبع.'); }
+        else { const nt = exprNote(n); step(n.line, nt || 'ننفذ هالسطر.'); }
+        return;
+      }
+      case 'if': {
+        tick(n.line); const shown = showVal(n.c); const v = truth(ev(n.c));
+        step(n.line, `نفحص الشرط: ${shown} ← ${TF(v)} ${v ? '← ندخل' : (n.b ? '← نروح على else' : '← نتخطى')}`);
+        if (v) exec(n.a); else if (n.b) exec(n.b); return;
+      }
+      case 'while': {
+        push();
+        try {
+          for (;;) {
+            tick(n.line); const shown = showVal(n.c); const v = truth(ev(n.c));
+            step(n.cline, `نفحص: ${shown} ← ${TF(v)} ${v ? '(ندخل الحلقة)' : '(نطلع من الحلقة)'}`);
+            if (!v) break;
+            try { execBody(n.body); } catch (e) { if (e instanceof Brk) break; if (e instanceof Cnt) continue; throw e; }
+          }
+        } finally { pop(); }
+        return;
+      }
+      case 'dowhile': {
+        push();
+        try {
+          for (;;) {
+            try { execBody(n.body); } catch (e) { if (e instanceof Brk) break; if (!(e instanceof Cnt)) throw e; }
+            tick(n.line); const shown = showVal(n.c); const v = truth(ev(n.c));
+            step(n.wline, `نفحص (بالآخر): ${shown} ← ${TF(v)} ${v ? '(نكرر)' : '(نطلع)'}`);
+            if (!v) break;
+          }
+        } finally { pop(); }
+        return;
+      }
+      case 'for': {
+        push();
+        try {
+          if (n.init) { exec(n.init); }
+          for (;;) {
+            tick(n.line);
+            let v = true;
+            if (n.c) { const shown = showVal(n.c); v = truth(ev(n.c)); step(n.line, `نفحص: ${shown} ← ${TF(v)} ${v ? '(ندخل)' : '(نطلع من الحلقة)'}`); }
+            if (!v) break;
+            try { execBody(n.body); } catch (e) { if (e instanceof Brk) break; if (!(e instanceof Cnt)) throw e; }
+            if (n.upd) { ev(n.upd); const t = n.upd.k === 'pre' || n.upd.k === 'post' ? n.upd.e : n.upd.l; const nm = t && t.k === 'id' ? t.name : null; const c = nm ? lookupSafe(nm) : null; step(n.line, c && !c.arr ? `التحديث: ${nm} صارت ${disp(c.val)}` : 'التحديث'); }
+          }
+        } finally { pop(); }
+        return;
+      }
+      case 'rangefor': {
+        push();
+        try {
+          const co = n.coll; let items = [];
+          if (co.k === 'id') { const c = lookup(co.name, co.line); if (c.arr) items = c.cells.map(x => ({ cell: x })); else if (c.val.t === 'string') { items = c.val.v.split('').map(ch => ({ val: mkInt('char', BigInt(ch.charCodeAt(0))) })); } else throw new CppError('syntax', 'range-for لازم مصفوفة أو نص', n.line); }
+          else { const v = ev(co); if (v.t === 'string') items = v.v.split('').map(ch => ({ val: mkInt('char', BigInt(ch.charCodeAt(0))) })); else throw new CppError('syntax', 'range-for غير مدعوم هنا', n.line); }
+          for (const it of items) {
+            tick(n.line); const sc = scopes[scopes.length - 1]; sc.vars.clear(); sc.order.length = 0;
+            if (n.isRef && it.cell) declare(n.name, it.cell); else { const val = it.cell ? it.cell.val : it.val; declare(n.name, { ty: n.ty === 'auto' ? val.t : n.ty, val: n.ty === 'auto' ? val : convert(val, n.ty, n.line) }); }
+            step(n.line, `${n.name} صارت ${disp(lookup(n.name).val)} (العنصر الحالي)`);
+            try { execBody(n.body); } catch (e) { if (e instanceof Brk) break; if (!(e instanceof Cnt)) throw e; }
+          }
+        } finally { pop(); }
+        return;
+      }
+      case 'switch': {
+        tick(n.line); const v = toI(ev(n.e)); step(n.line, `نقارن قيمة التعبير ${disp(v)} مع كل case`);
+        let start = -1; for (let i = 0; i < n.cases.length; i++) { const c = n.cases[i]; if (c.def) continue; if (toI(ev(c.v)).v === v.v) { start = i; break; } }
+        if (start < 0) start = n.cases.findIndex(c => c.def);
+        if (start < 0) return;
+        push();
+        try { for (let i = start; i < n.cases.length; i++) for (const s of n.cases[i].body) exec(s); } catch (e) { if (!(e instanceof Brk)) throw e; } finally { pop(); }
+        return;
+      }
+      case 'break': tick(n.line); step(n.line, 'break: نطلع من الحلقة (أو switch) فورا.'); throw new Brk();
+      case 'continue': tick(n.line); step(n.line, 'continue: نتخطى باقي الجسم ونروح على اللفة اللي بعدها.'); throw new Cnt();
+      case 'return': { tick(n.line); const v = n.e ? ev(n.e) : mkI0(); step(n.line, 'return: انتهت الدالة.'); throw new Ret(v); }
+      case 'main': execBlock(n.body.body); return;
+      default: throw new CppError('syntax', 'جملة غير مدعومة: ' + n.k, n.line);
+    }
+  }
+  function execBody(b) { if (b.k === 'block') execBlock(b.body); else { push(); try { exec(b); } finally { pop(); } } }
+
+  try {
+    const hasMain = ast.prog.some(s => s.k === 'main');
+    // hoist function definitions & globals
+    for (const s of ast.prog) if (s.k === 'funcdef') funcs[s.name] = s;
+    scopes = [gScope]; push(); // scope index 1 = main locals
+    try {
+      for (const s of ast.prog) { if (s.k === 'main') { exec(s); break; } if (s.k !== 'funcdef') { if (!hasMain) { exec(s); } else { /* global decl */ scopes = [gScope]; exec(s); scopes = [gScope]; push(); } } }
+    } catch (e) { if (!(e instanceof Ret)) throw e; }
+    return { ok: true, out, trace: tsteps, lines };
+  } catch (e) {
+    if (e instanceof CppError) return { ok: false, out, error: e, trace: tsteps, lines };
+    if (e instanceof Brk || e instanceof Cnt) return { ok: false, out, error: new CppError('syntax', 'break/continue خارج حلقة', 0), trace: tsteps };
+    throw e;
+  }
+}
+const api = { run, parse, CppError };
+if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.CppEngine = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script><script>/* Offline C++ study app (vanilla JS, no network). Exposes window.CppStudy.mount(el, DATA, engine) */
+(function (root) {
+'use strict';
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const rich = (s) => esc(s).replace(/`([^`]+)`/g, (m, c) => '<code dir="ltr">' + c + '</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  if (attrs) for (const k in attrs) { const v = attrs[k]; if (v === null || v === undefined || v === false) continue; if (k === 'class') e.className = v; else if (k === 'html') e.innerHTML = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? '' : v); }
+  for (const kid of kids.flat()) { if (kid === null || kid === undefined || kid === false) continue; e.appendChild(typeof kid === 'string' ? document.createTextNode(kid) : kid); }
+  return e;
+}
+const normOut = (s) => String(s).replace(/\r/g, '').split('\n').map(l => l.replace(/\s+/g, ' ').trim()).join('\n').replace(/\n+$/, '').replace(/^\n+/, '');
+const normCode = (s) => String(s).replace(/\s+/g, '').replace(/;$/, '');
+
+/* ---------- storage (safe) ---------- */
+const mem = {};
+const store = {
+  get(k) { try { const v = root.localStorage.getItem(k); if (v !== null) return JSON.parse(v); } catch (e) { } return mem[k]; },
+  set(k, v) { mem[k] = v; try { root.localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } },
+};
+
+function mount(el, DATA, E) {
+  const KEY = 'cppstudy.v1.' + (DATA.id || 'x');
+  let prog = store.get(KEY) || { q: {}, tests: {} };
+  const save = () => store.set(KEY, prog);
+  const lessonsById = {}; DATA.lessons.forEach(l => { lessonsById[l.id] = l; });
+  let view = { name: 'home', unit: DATA.units[0].id };
+  try { const m = /lesson=([\d.]+)(&dry=(\d+))?(&check=1)?/.exec(root.location.hash || ''); if (m && lessonsById[m[1]]) { view = { name: 'lesson', id: m[1], autoDry: m[3], autoCheck: !!m[4] }; } else if (/test=(\d)/.test(root.location.hash || '')) { view = { name: 'test', unit: /test=(\d)/.exec(root.location.hash)[1] }; } } catch (e) { }
+  el.classList.add('cs-root'); el.setAttribute('dir', 'rtl'); el.setAttribute('lang', 'ar');
+
+  function go(v) { view = v; render(); try { root.scrollTo(0, 0); } catch (e) { } if (el.scrollIntoView) { } }
+  const qKey = (l, i) => l + '#' + i;
+  function lessonScore(l) { let ok = 0; l.qs.forEach((q, i) => { if (prog.q[qKey(l.id, i)] === 1) ok++; }); return ok; }
+  const lessonDone = (l) => l.qs.length && lessonScore(l) / l.qs.length >= 0.7;
+
+  /* ---------- diagrams ---------- */
+  function svgEl(w, hh, inner) { return '<svg viewBox="0 0 ' + w + ' ' + hh + '" class="cs-svg" dir="ltr" role="img">' + '<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#251f21"/></marker></defs>' + inner + '</svg>'; }
+  const bx = (x, y, t, c, w) => { w = w || 124; return `<rect x="${x - w / 2}" y="${y - 20}" width="${w}" height="40" rx="6" fill="${c}" stroke="#251f21"/><text x="${x}" y="${y + 4}" text-anchor="middle" class="t">${esc(t)}</text>`; };
+  const dm = (x, y, t) => `<polygon points="${x},${y - 32} ${x + 72},${y} ${x},${y + 32} ${x - 72},${y}" fill="#fdffb6" stroke="#251f21"/><text x="${x}" y="${y + 4}" text-anchor="middle" class="t">${esc(t)}</text>`;
+  const ln = (d) => `<path d="${d}" fill="none" stroke="#251f21" stroke-width="1.6" marker-end="url(#ah)"/>`;
+  const lb = (x, y, t, c) => `<text x="${x}" y="${y}" class="l" fill="${c}">${t}</text>`;
+  function diagram(spec) {
+    const [kind, arg] = spec.split(':');
+    if (kind === 'while') return svgEl(340, 190, dm(120, 46, 'condition ?') + bx(120, 150, 'body (+ update)', '#bde0fe') + bx(292, 46, 'after loop', '#caffbf', 80) + ln('M120 78 L120 130') + lb(128, 108, 'true', '#2a7a62') + ln('M192 46 L250 46') + lb(198, 38, 'false', '#c0262d') + ln('M58 150 L12 150 L12 46 L48 46'));
+    if (kind === 'dowhile') return svgEl(340, 210, bx(120, 32, 'body', '#bde0fe') + dm(120, 130, 'condition ?') + bx(292, 130, 'after loop', '#caffbf', 80) + ln('M120 52 L120 98') + ln('M48 130 L12 130 L12 32 L58 32') + lb(18, 90, 'true', '#2a7a62') + ln('M192 130 L250 130') + lb(198, 122, 'false', '#c0262d'));
+    if (kind === 'for') return svgEl(340, 320, bx(120, 26, '1) init', '#ffd6a5') + dm(120, 104, '2) condition ?') + bx(120, 200, '3) body', '#bde0fe') + bx(120, 280, '4) update', '#ffd6a5') + bx(292, 104, 'after loop', '#caffbf', 80) + ln('M120 46 L120 72') + ln('M120 136 L120 180') + lb(128, 164, 'true', '#2a7a62') + ln('M120 220 L120 260') + ln('M58 280 L12 280 L12 104 L48 104') + ln('M192 104 L250 104') + lb(198, 96, 'false', '#c0262d'));
+    if (kind === 'array') { const vals = JSON.parse(arg); let s = ''; vals.forEach((v, i) => { s += `<rect x="${10 + i * 52}" y="20" width="50" height="40" fill="#bde0fe" stroke="#251f21"/><text x="${35 + i * 52}" y="46" text-anchor="middle" class="t">${esc(v)}</text><text x="${35 + i * 52}" y="78" text-anchor="middle" class="l" fill="#585254">[${i}]</text>`; }); return svgEl(20 + vals.length * 52, 90, s); }
+    if (kind === 'grid') { const g = JSON.parse(arg); let s = ''; g.forEach((r, i) => r.forEach((v, j) => { s += `<rect x="${34 + j * 46}" y="${22 + i * 40}" width="46" height="40" fill="#caffbf" stroke="#251f21"/><text x="${57 + j * 46}" y="${47 + i * 40}" text-anchor="middle" class="t">${esc(v)}</text>`; })); g[0].forEach((_, j) => { s += `<text x="${57 + j * 46}" y="14" text-anchor="middle" class="l" fill="#585254">[${j}]</text>`; }); g.forEach((_, i) => { s += `<text x="14" y="${47 + i * 40}" text-anchor="middle" class="l" fill="#585254">[${i}]</text>`; }); return svgEl(44 + g[0].length * 46, 30 + g.length * 40, s); }
+    if (kind === 'chars') { const str = arg; let s = ''; str.split('').forEach((c, i) => { s += `<rect x="${10 + i * 40}" y="20" width="38" height="38" fill="#ffd6a5" stroke="#251f21"/><text x="${29 + i * 40}" y="45" text-anchor="middle" class="t">${esc(c === ' ' ? '␣' : c)}</text><text x="${29 + i * 40}" y="76" text-anchor="middle" class="l" fill="#585254">${i}</text>`; }); return svgEl(20 + str.length * 40, 88, s); }
+    if (kind === 'boxes') { const items = JSON.parse(arg); let s = ''; items.forEach((it, i) => { s += bx(60 + i * 128, 40, it, '#bde0fe', 120); if (i) s += ln(`M${60 + i * 128 - 64} 40 L${60 + i * 128 - 62} 40`); }); return svgEl(120 + items.length * 128, 80, s); }
+    return '';
+  }
+
+  /* ---------- tracer ---------- */
+  function tracer(tr, code) {
+    const lines = code.split('\n'); let n = 0; const box = h('div', { class: 'cs-trace' });
+    const steps = tr.steps;
+    const codeEl = h('div', { class: 'cs-code', dir: 'ltr' });
+    const varsEl = h('div', { class: 'cs-vars' }); const outEl = h('pre', { class: 'cs-out', dir: 'ltr' }); const noteEl = h('div', { class: 'cs-note' });
+    const cnt = h('span', { class: 'cs-count', dir: 'ltr' });
+    let timer = null; const play = h('button', { type: 'button', class: 'cs-btn' }, '▶ تشغيل تلقائي');
+    function stop() { if (timer) { clearInterval(timer); timer = null; play.textContent = '▶ تشغيل تلقائي'; } }
+    play.addEventListener('click', () => { if (timer) { stop(); return; } if (n >= steps.length - 1) n = 0; play.textContent = '⏸ إيقاف'; timer = setInterval(() => { if (n >= steps.length - 1) { stop(); return; } n++; upd(); }, 1100); upd(); });
+    const prev = h('button', { type: 'button', class: 'cs-btn' }, 'السابق'); const next = h('button', { type: 'button', class: 'cs-btn main' }, 'التالي');
+    function upd() {
+      const s = steps[n]; const pv = n > 0 ? steps[n - 1].vars : [];
+      codeEl.innerHTML = lines.map((l, i) => `<div class="ln${s.line === i + 1 ? ' on' : ''}"><i>${i + 1}</i>${esc(l)}</div>`).join('');
+      const vs = s.vars;
+      varsEl.innerHTML = vs.length ? vs.map(v => { const old = pv.find(x => x.n === v.n); const changed = !old || JSON.stringify(old.v) !== JSON.stringify(v.v); return varHtml(v, changed, old); }).join('') : '<div class="empty">ما في متغيرات لسا</div>';
+      outEl.textContent = s.out || ' '; noteEl.textContent = s.note + (n === steps.length - 1 && tr.cut ? ' … (بنوقف التتبع هون)' : '');
+      cnt.textContent = n + ' / ' + (steps.length - 1); prev.disabled = n === 0; next.disabled = n === steps.length - 1;
+    }
+    function varHtml(v, changed, old) {
+      if (v.arr) { const one = !Array.isArray(v.v[0]); const rows = one ? [v.v] : v.v; const oldRows = old ? (one ? [old.v] : old.v) : []; return `<div class="var arr${changed ? ' new' : ''}"><div class="vn">${esc(v.n)}</div><div class="cells">${rows.map((r, ri) => '<div class="row">' + r.map((c, ci) => { const ch = !old || (oldRows[ri] && oldRows[ri][ci] !== c); return `<span class="cell${ch && old ? ' hot' : ''}"><b>${esc(c)}</b><i>${one ? ci : ri + ',' + ci}</i></span>`; }).join('') + '</div>').join('')}</div></div>`; }
+      if (v.str) { const s = JSON.parse(v.v); return `<div class="var${changed ? ' new' : ''}"><div class="vn">${esc(v.n)}</div><div class="cells"><div class="row">${s.split('').map((c, i) => `<span class="cell"><b>${esc(c === ' ' ? '␣' : c)}</b><i>${i}</i></span>`).join('') || '<span class="empty">"" (فاضي)</span>'}</div></div></div>`; }
+      return `<span class="var${changed ? ' new' : ''}"><span class="vn">${esc(v.n)}</span><b>${esc(v.v)}</b></span>`;
+    }
+    prev.addEventListener('click', () => { stop(); n = Math.max(0, n - 1); upd(); }); next.addEventListener('click', () => { stop(); n = Math.min(steps.length - 1, n + 1); upd(); });
+    box.append(h('div', { class: 'cs-lab' }, 'تتبع حي: كل ضغطة تنفذ سطر'), codeEl, h('div', { class: 'cs-state' }, h('div', { class: 'cs-box' }, h('div', { class: 'cs-lab' }, 'المتغيرات (ذاكرة)'), varsEl), h('div', { class: 'cs-box' }, h('div', { class: 'cs-lab' }, 'الشاشة (output)'), outEl)), noteEl, h('div', { class: 'cs-nav' }, prev, cnt, next), play, h('button', { type: 'button', class: 'cs-link', onclick: () => { n = 0; upd(); } }, 'من الأول'));
+    upd(); return box;
+  }
+
+  /* ---------- evaluation ---------- */
+  function runCode(code, input) { try { return E.run(code, { input: input || '', maxSteps: 400000 }); } catch (e) { return { ok: false, out: '', error: { kind: 'runtime', message: 'خطأ داخلي: ' + e.message } }; } }
+  function errText(r) { const er = r.error; return (er.kind === 'syntax' ? 'خطأ في الكتابة/المترجم (compile error)' : 'خطأ وقت التشغيل (runtime error)') + (er.line ? ' بالسطر ' + er.line : '') + ': ' + er.message; }
+  function evaluate(q, ans) {
+    if (ans === undefined || ans === null || (typeof ans === 'string' && !ans.trim() && q.type !== 'write')) return { ok: false, empty: true, msg: 'اكتب جوابك أول.' };
+    if (q.type === 'predict') { const ok = normOut(ans) === normOut(q.out); return { ok, msg: ok ? 'صح! ✅' : 'مش صح. الناتج الصحيح:', show: ok ? null : q.out }; }
+    if (q.type === 'mcq' || q.type === 'bug') { const ok = Number(ans) === q.a; return { ok, msg: ok ? 'صح! ✅' : 'مش صح. الجواب: ' + q.opts[q.a], why: q.why }; }
+    if (q.type === 'fill') { const ok = q.ans.some(a => normCode(a) === normCode(ans)); return { ok, msg: ok ? 'صح! ✅' : 'مش صح. المقبول مثلا: ' + q.ans[0], why: q.why }; }
+    if (q.type === 'write') {
+      const rs = runCode(ans, ''); // syntax check pass
+      if (!rs.ok && rs.error && rs.error.kind === 'syntax' && !q.tests[0].in) return { ok: false, msg: errText(rs) };
+      const details = []; let all = true;
+      for (const t of q.tests) { const r = runCode(ans, t.in || ''); if (!r.ok) { all = false; details.push({ ok: false, in: t.in, err: errText(r) }); break; } const ok = normOut(r.out) === normOut(t.out); if (!ok) all = false; details.push({ ok, in: t.in, exp: t.out, got: r.out }); if (!ok) break; }
+      return { ok: all, msg: all ? 'كودك اشتغل على كل الحالات ✅' : 'في حالة ما اشتغلت:', details, why: q.why };
+    }
+    return { ok: false, msg: '?' };
+  }
+
+  function traceSource(q) {
+    if (q.type === 'write') return { code: q.ref, input: (q.tests[0] && q.tests[0].in) || '' };
+    if (q.type === 'fill') return { code: q.code.replace('___', q.ans[0]), input: q.input || '' };
+    return { code: q.tcode || q.code, input: q.input || '' };
+  }
+  function dryRunBox(q) {
+    const src = traceSource(q); const box = h('div', { class: 'cs-dry' });
+    if (!src.code) return null;
+    const b = h('button', { type: 'button', class: 'cs-btn dry' }, '🔍 افتح الـ Dry Run (تتبع خطوة بخطوة)'); const holder = h('div', null); let open = false;
+    b.addEventListener('click', () => { open = !open; holder.innerHTML = ''; if (!open) { b.textContent = '🔍 افتح الـ Dry Run (تتبع خطوة بخطوة)'; return; } b.textContent = 'اخفي الـ Dry Run';
+      const r = E.run(src.code, { input: src.input, trace: true, maxTrace: 400, maxSteps: 200000 });
+      if (r.trace && r.trace.length) holder.append(h('div', { class: 'cs-hint' }, q.type === 'write' ? 'تتبع الحل المرجعي' + (src.input ? ' على المدخل: ' + src.input.replace(/\n/g, ' ') : '') : (q.tnote ? q.tnote + ':' : 'تتبع الكود بالسؤال:')), tracer({ steps: r.trace, cut: r.trace.length >= 400 }, src.code));
+      else holder.append(h('div', { class: 'cs-fb warn' }, r.ok ? 'ما في خطوات' : errText(r))); });
+    box.append(b, holder); return box;
+  }
+  /* ---------- question UI ---------- */
+  const typeLabel = { predict: 'توقع الناتج', mcq: 'اختيار من متعدد', fill: 'أكمل الفراغ', bug: 'اكتشف الخطأ', write: 'اكتب الكود' };
+  function qCard(q, idx, opts) {
+    opts = opts || {}; const card = h('div', { class: 'cs-q' });
+    card.append(h('div', { class: 'cs-qh' }, h('span', { class: 'cs-qn' }, (opts.num || idx + 1) + ''), h('span', { class: 'cs-qt' }, typeLabel[q.type] + (q.tag ? ' · ' + q.tag : ''))));
+    if (q.q) card.append(h('div', { class: 'cs-qq', html: rich(q.q) }));
+    if (q.code) card.append(h('pre', { class: 'cs-pre', dir: 'ltr' }, q.code));
+    if (q.input) card.append(h('div', { class: 'cs-in' }, 'المدخل (input): ', h('code', { dir: 'ltr' }, q.input.replace(/\n/g, ' ↵ '))));
+    let getAns;
+    if (q.type === 'predict') { const ta = h('textarea', { class: 'cs-ta', dir: 'ltr', rows: Math.max(2, (q.out.split('\n').length)), placeholder: 'اكتب الناتج بالضبط' }); card.append(ta); getAns = () => ta.value; if (opts.prefill !== undefined) ta.value = opts.prefill; }
+    else if (q.type === 'fill') { const inp = h('input', { class: 'cs-inp', dir: 'ltr', type: 'text', placeholder: 'اكتب المحذوف' }); card.append(inp); getAns = () => inp.value; if (opts.prefill !== undefined) inp.value = opts.prefill; }
+    else if (q.type === 'mcq' || q.type === 'bug') { let sel = opts.prefill !== undefined ? Number(opts.prefill) : -1; const wrap = h('div', { class: 'cs-opts' }); q.opts.forEach((o, i) => { const b = h('button', { type: 'button', class: 'cs-opt' + (sel === i ? ' sel' : '') }, h('span', { dir: 'auto' }, o)); b.addEventListener('click', () => { sel = i; [...wrap.children].forEach((c, j) => c.classList.toggle('sel', j === i)); if (opts.onPick) opts.onPick(i); }); wrap.appendChild(b); }); card.append(wrap); getAns = () => sel < 0 ? null : sel; }
+    else if (q.type === 'write') { const ta = h('textarea', { class: 'cs-ta code', dir: 'ltr', rows: 9, spellcheck: 'false', autocapitalize: 'off', autocomplete: 'off', autocorrect: 'off' }); ta.value = opts.prefill !== undefined ? opts.prefill : (q.starter || '#include <iostream>\nusing namespace std;\nint main() {\n    \n    return 0;\n}'); card.append(h('div', { class: 'cs-in' }, 'أمثلة اختبار: ' + q.tests.slice(0, 2).map(t => (t.in ? 'مدخل «' + t.in.replace(/\n/g, ' ') + '» ← ' : '') + 'ناتج «' + t.out.replace(/\n/g, ' ↵ ') + '»').join(' ، ')), ta); getAns = () => ta.value; }
+    if (opts.onInput) { card.addEventListener('input', () => opts.onInput(getAns())); }
+    if (opts.test) { card._get = getAns; return card; }
+    const fb = h('div', { class: 'cs-fb', 'aria-live': 'polite' }); const btn = h('button', { type: 'button', class: 'cs-btn main' }, q.type === 'write' ? 'شغّل وتحقق' : 'تحقق');
+    const show = h('button', { type: 'button', class: 'cs-link' }, 'اظهر الجواب');
+    let tries = 0;
+    const key = opts.key;
+    btn.addEventListener('click', () => {
+      const a = getAns(); const r = evaluate(q, a); fb.innerHTML = ''; tries++;
+      if (r.empty) { fb.className = 'cs-fb warn'; fb.textContent = r.msg; return; }
+      fb.className = 'cs-fb ' + (r.ok ? 'good' : 'bad'); fb.append(h('div', { class: 'cs-fbt' }, r.msg));
+      if (r.show !== undefined && r.show !== null) fb.append(h('pre', { class: 'cs-pre', dir: 'ltr' }, r.show || '(ما بيطبع شي)'));
+      if (r.details) r.details.forEach(d => { if (!d.ok) fb.append(h('div', { class: 'cs-det', dir: 'ltr' }, d.err ? d.err : ('input: ' + JSON.stringify(d.in || '') + '\nexpected: ' + JSON.stringify(d.exp) + '\n   yours: ' + JSON.stringify(d.got)))); });
+      if (r.why && (!r.ok || q.type !== 'write')) fb.append(h('div', { class: 'cs-why', html: rich(r.why) }));
+      if (q.type === 'predict' && !r.ok && q.trace) fb.append(h('div', { class: 'cs-hint' }, 'جرب تتبع الكود سطر سطر بنفسك، وبعدين شاهد التتبع:'), tracer(q.trace, q.code));
+      if (opts.onResult) opts.onResult(r.ok);
+      if (key) { if (r.ok) prog.q[key] = 1; else if (prog.q[key] !== 1) prog.q[key] = 0; save(); }
+    });
+    show.addEventListener('click', () => { fb.innerHTML = ''; fb.className = 'cs-fb info'; const ans = q.type === 'predict' ? q.out : q.type === 'fill' ? q.ans[0] : q.type === 'write' ? q.ref : q.opts[q.a]; fb.append(h('div', { class: 'cs-fbt' }, 'الجواب:'), h('pre', { class: 'cs-pre', dir: 'ltr' }, ans || '(ما بيطبع شي)')); if (q.why) fb.append(h('div', { class: 'cs-why', html: rich(q.why) })); if (q.type === 'predict' && q.trace) fb.append(tracer(q.trace, q.code)); });
+    card.append(h('div', { class: 'cs-act' }, btn, show), fb); const dr = dryRunBox(q); if (dr) card.append(dr);
+    return card;
+  }
+
+  /* ---------- views ---------- */
+  function topbar(title, back) { return h('div', { class: 'cs-top' }, back ? h('button', { type: 'button', class: 'cs-back', onclick: back }, '→ رجوع') : null, h('div', { class: 'cs-ttl' }, title)); }
+  function homeView() {
+    const u = DATA.units.find(x => x.id === view.unit);
+    const root_ = h('div', null);
+    root_.append(h('h1', { class: 'cs-h1' }, DATA.title), h('p', { class: 'cs-sub' }, DATA.subtitle));
+    const tabs = h('div', { class: 'cs-tabs' }); DATA.units.forEach(x => tabs.append(h('button', { type: 'button', class: 'cs-tab' + (x.id === view.unit ? ' on' : ''), onclick: () => go({ name: 'home', unit: x.id }) }, x.short))); root_.append(tabs);
+    root_.append(h('div', { class: 'cs-unit' }, h('div', { class: 'cs-unit-t' }, u.title), h('p', { html: rich(u.intro) })));
+    const ls = DATA.lessons.filter(l => l.unit === u.id); const done = ls.filter(lessonDone).length;
+    root_.append(h('div', { class: 'cs-prog' }, h('div', { class: 'cs-bar' }, h('i', { style: 'width:' + Math.round(100 * done / ls.length) + '%' })), h('span', null, done + ' / ' + ls.length + ' دروس مكتملة')));
+    const list = h('div', { class: 'cs-list' });
+    let sec = null;
+    ls.forEach(l => {
+      if (l.section && l.section !== sec) { sec = l.section; list.append(h('div', { class: 'cs-sec' }, sec)); }
+      const sc = lessonScore(l); const d = lessonDone(l);
+      list.append(h('button', { type: 'button', class: 'cs-item' + (d ? ' done' : ''), onclick: () => go({ name: 'lesson', id: l.id }) }, h('span', { class: 'cs-no' }, l.id), h('span', { class: 'cs-it' }, l.title, l.extra ? h('em', null, ' (إضافي)') : null), h('span', { class: 'cs-st' }, d ? '✓' : (sc ? sc + '/' + l.qs.length : l.qs.length + ' سؤال'))));
+    });
+    root_.append(list);
+    const tb = h('div', { class: 'cs-tests' });
+    const best = prog.tests[u.id];
+    tb.append(h('button', { type: 'button', class: 'cs-btn main wide', onclick: () => go({ name: 'test', unit: u.id }) }, 'اختبار الوحدة (20 سؤال، النجاح 70)' + (best !== undefined ? ' · أفضل نتيجة ' + best : '')), h('button', { type: 'button', class: 'cs-btn wide', onclick: () => go({ name: 'interview', unit: u.id }) }, 'أسئلة مقابلات (Interview) للوحدة'), h('button', { type: 'button', class: 'cs-btn wide', onclick: () => go({ name: 'lab' }) }, 'مختبر الكود (اكتب وجرّب بدون إنترنت)'));
+    root_.append(tb);
+    root_.append(h('p', { class: 'cs-foot' }, 'كل الأجوبة تتصحح داخل التطبيق بدون إنترنت. الكود يشتغل بمحاكي C++ مبني داخل الملف وتم التحقق من مخرجات الأسئلة بمترجم g++ حقيقي.'));
+    return root_;
+  }
+  function blockView(b, l) {
+    const w = h('div', { class: 'cs-blk' });
+    if (b.h) w.append(h('h3', { class: 'cs-h3' }, b.h));
+    if (b.t) w.append(h('p', { class: 'cs-p', html: rich(b.t) }));
+    if (b.svg) w.append(h('div', { class: 'cs-fig', html: diagram(b.svg) }));
+    if (b.code && !b.dry) w.append(h('pre', { class: 'cs-pre', dir: 'ltr' }, b.code));
+    if (b.out && b.code && !b.dry) w.append(h('div', { class: 'cs-outl' }, 'الناتج: ', h('code', { dir: 'ltr' }, (b.out || '').replace(/\n/g, ' ↵ '))));
+    if (b.dry) { const r = E.run(b.code, { input: b.input || '', trace: true, maxTrace: 400, maxSteps: 100000 }); if (r.trace && r.trace.length) w.append(tracer({ steps: r.trace, cut: r.trace.length >= 400 }, b.code)); }
+    if (b.tip) w.append(h('div', { class: 'cs-call tip', html: rich('💡 ' + b.tip) }));
+    if (b.warn) w.append(h('div', { class: 'cs-call warn', html: rich('⚠️ ' + b.warn) }));
+    return w;
+  }
+  function lessonView() {
+    const l = lessonsById[view.id]; const i = DATA.lessons.indexOf(l); const w = h('div', null);
+    w.append(topbar(l.id + '  ' + l.title, () => go({ name: 'home', unit: l.unit })));
+    w.append(h('div', { class: 'cs-lead', html: rich(l.goal || '') }));
+    const blocks = h('div', null); l.learn.forEach(b => blocks.append(blockView(b, l))); w.append(blocks);
+    w._auto = true; w.append(h('h2', { class: 'cs-h2' }, 'تدرّب (' + l.qs.length + ' سؤال): جاوب وشوف التصحيح فورا'));
+    l.qs.forEach((q, qi) => w.append(qCard(q, qi, { key: qKey(l.id, qi), onResult: () => { const s = lessonScore(l); const el2 = w.querySelector('.cs-score'); if (el2) el2.textContent = s + ' / ' + l.qs.length; } })));
+    w.append(h('div', { class: 'cs-scorebar' }, 'نتيجتك بالدرس: ', h('b', { class: 'cs-score' }, lessonScore(l) + ' / ' + l.qs.length), ' (الإتقان من 70%)'));
+    const nav = h('div', { class: 'cs-nav2' });
+    if (i > 0) nav.append(h('button', { type: 'button', class: 'cs-btn', onclick: () => go({ name: 'lesson', id: DATA.lessons[i - 1].id }) }, '← الدرس السابق'));
+    if (i < DATA.lessons.length - 1) nav.append(h('button', { type: 'button', class: 'cs-btn main', onclick: () => go({ name: 'lesson', id: DATA.lessons[i + 1].id }) }, 'الدرس التالي →')); w.append(nav);
+    return w;
+  }
+  function rng(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+  function pickTest(u) {
+    const pool = []; DATA.lessons.filter(l => l.unit === u).forEach(l => l.qs.forEach((q, i) => pool.push(Object.assign({}, q, { tag: l.id }))));
+    (DATA.interview[u] || []).forEach(q => pool.push(Object.assign({}, q, { tag: 'مقابلة' })));
+    const r = rng(Date.now() & 0xffff); for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+    const nonW = pool.filter(q => q.type !== 'write'), wr = pool.filter(q => q.type === 'write');
+    return nonW.slice(0, 17).concat(wr.slice(0, 3)).sort(() => r() - 0.5);
+  }
+  function testView() {
+    const u = view.unit; const w = h('div', null); w.append(topbar('اختبار الوحدة ' + u, () => go({ name: 'home', unit: u })));
+    const qs = view.qs || (view.qs = pickTest(u)); const answers = {}; const cards = [];
+    w.append(h('p', { class: 'cs-lead' }, 'جاوب كل الأسئلة بدون مساعدة. التصحيح بالآخر. كل سؤال 5 درجات والنجاح 70.'));
+    qs.forEach((q, i) => { const c = qCard(q, i, { test: true, num: i + 1, onInput: (a) => { answers[i] = a; }, onPick: (a) => { answers[i] = a; } }); cards.push(c); w.append(c); });
+    const res = h('div', { class: 'cs-result' });
+    w.append(h('button', { type: 'button', class: 'cs-btn main wide', onclick: () => {
+      let score = 0; res.innerHTML = ''; const bad = [];
+      qs.forEach((q, i) => { const a = cards[i]._get(); const r = evaluate(q, a); if (r.ok) score += 5; else bad.push({ q, i, r }); cards[i].classList.toggle('ok', r.ok); cards[i].classList.toggle('no', !r.ok); });
+      prog.tests[u] = Math.max(prog.tests[u] || 0, score); save();
+      res.append(h('div', { class: 'cs-big ' + (score >= 70 ? 'good' : 'bad') }, 'نتيجتك: ' + score + ' / 100 ' + (score >= 70 ? '🎉 نجحت' : 'لسا ما وصلت 70: راجع الأسئلة الغلط')));
+      bad.forEach(({ q, i, r }) => { const ans = q.type === 'predict' ? q.out : q.type === 'fill' ? q.ans[0] : q.type === 'write' ? q.ref : q.opts[q.a]; res.append(h('div', { class: 'cs-rev' }, h('b', null, 'سؤال ' + (i + 1) + ' (' + (q.tag || '') + '): '), 'الجواب الصحيح: ', h('pre', { class: 'cs-pre', dir: 'ltr' }, ans || '(ما بيطبع شي)'), q.why ? h('div', { class: 'cs-why', html: rich(q.why) }) : null)); });
+      try { res.scrollIntoView(); } catch (e) { }
+    } }, 'أنهِ الاختبار وصحّح'), res);
+    w.append(h('button', { type: 'button', class: 'cs-btn wide', onclick: () => { view.qs = null; render(); } }, 'اختبار جديد (أسئلة مختلفة)'));
+    return w;
+  }
+  function interviewView() {
+    const u = view.unit; const w = h('div', null); w.append(topbar('أسئلة مقابلات: الوحدة ' + u, () => go({ name: 'home', unit: u })));
+    w.append(h('p', { class: 'cs-lead' }, 'أسئلة بأسلوب مقابلات الشركات الكبيرة: مش بس الجواب، فكّر بالسبب والحالات الحدّية.'));
+    (DATA.interview[u] || []).forEach((q, i) => w.append(qCard(q, i, { key: 'iv' + u + '#' + i })));
+    return w;
+  }
+  function labView() {
+    const w = h('div', null); w.append(topbar('مختبر الكود', () => go({ name: 'home', unit: view.unit || DATA.units[0].id })));
+    w.append(h('p', { class: 'cs-lead' }, 'اكتب أي برنامج C++ بسيط وشغله هون. بيدعم cout/cin، المتغيرات، الشروط، الحلقات، المصفوفات، string، والدوال البسيطة.'));
+    const ta = h('textarea', { class: 'cs-ta code', dir: 'ltr', rows: 12, spellcheck: 'false', autocapitalize: 'off', autocorrect: 'off' }); ta.value = '#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    for (int i = 1; i <= n; i++) {\n        cout << i << " ";\n    }\n    return 0;\n}';
+    const inp = h('textarea', { class: 'cs-ta', dir: 'ltr', rows: 2, placeholder: 'المدخلات (cin) هون، مثلا: 5' }); inp.value = '5';
+    const out = h('pre', { class: 'cs-pre out', dir: 'ltr' }, ' '); const tr = h('div', null);
+    w.append(ta, inp, h('div', { class: 'cs-act' }, h('button', { type: 'button', class: 'cs-btn main', onclick: () => { const r = E.run(ta.value, { input: inp.value, maxSteps: 400000 }); tr.innerHTML = ''; out.textContent = r.ok ? (r.out || '(ما طبع شي)') : (r.out ? r.out + '\n' : '') + '⛔ ' + errText(r); } }, 'شغّل'), h('button', { type: 'button', class: 'cs-btn', onclick: () => { const r = E.run(ta.value, { input: inp.value, trace: true, maxTrace: 300, maxSteps: 100000 }); tr.innerHTML = ''; if (r.trace && r.trace.length) tr.append(tracer({ steps: r.trace, cut: r.trace.length >= 300 }, ta.value)); else out.textContent = r.ok ? 'ما في خطوات للتتبع' : errText(r); } }, 'تتبّع سطر سطر')), out, tr);
+    return w;
+  }
+  function render() {
+    el.innerHTML = ''; const wrap = h('div', { class: 'cs-wrap' });
+    if (view.name === 'home') wrap.append(homeView()); else if (view.name === 'lesson') wrap.append(lessonView()); else if (view.name === 'test') wrap.append(testView()); else if (view.name === 'interview') wrap.append(interviewView()); else if (view.name === 'lab') wrap.append(labView());
+    el.append(wrap);
+  }
+  root.__cs = { evaluate };
+  render();
+  try { if (view.autoDry !== undefined) { const bs = el.querySelectorAll('.cs-btn.dry'); const b = bs[Number(view.autoDry)]; if (b) { b.click(); } } } catch (e) { }
+}
+const api = { mount };
+if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.CppStudy = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script><script>var DATA={"id":"unit4","title":"C++ Programming 1: الوحدة 4 (Loops)","subtitle":"تعلّم تفاعلي بدون إنترنت: شرح، تتبع، تدريب، اختبار","units":[{"id":"4","short":"الوحدة 4: Loops","title":"الوحدة 4: التكرار (Loops) وتطبيقات الرياضيات","intro":"من أول مفهوم التكرار لحد الأنماط ومسائل الأرقام. كل درس: شرح قصير + **تتبع حي** + أسئلة تتصحح فورا + **Dry Run** لكل سؤال."}],"lessons":[{"id":"4.1","unit":"4","section":"أساسيات التكرار","title":"مفهوم التكرار و Counter","goal":"**الهدف:** تفهم ليش منحتاج loops، وشو هو الـ counter.","learn":[{"h":"ليش التكرار؟","t":"تخيل بدك تطبع الأرقام من 1 إلى 100. بدون loop لازم تكتب 100 سطر `cout`. الـ loop بتخلي الكمبيوتر ينفذ نفس الكود **مرات كثيرة** وإنت بتكتبه مرة وحدة."},{"h":"الـ Counter","t":"الـ **counter** هو متغير بنعد فيه كم مرة تكرر الكود. بيبدأ بقيمة، وبيتغير كل دورة (iteration)."},{"h":"مثال: عد من 1 إلى 5","code":"int i = 1;\nwhile (i \u003c= 5) {\n    cout \u003c\u003c i \u003c\u003c \" \";\n    i++;\n}","dry":true,"tip":"الدورة الواحدة اسمها iteration. هون صار 5 iterations.","out":"1 2 3 4 5 "},{"h":"3 أشياء لازم تكون بكل loop","t":"1) **بداية** (init): قيمة أولية للعداد.\n2) **شرط** (condition): متى نكمل.\n3) **تحديث** (update): تغيير العداد حتى الشرط يصير false بيوم من الأيام."}],"qs":[{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int i = 1;\nwhile (i \u003c= 4) {\n    cout \u003c\u003c i \u003c\u003c \" \";\n    i++;\n}","input":"","why":"الـ loop بتدور طول ما i \u003c= 4: بتطبع 1 2 3 4، وبعدين i بتصير 5 والشرط false.","out":"1 2 3 4 "},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int c = 0;\nwhile (c \u003c 3) {\n    cout \u003c\u003c \"Hi\\n\";\n    c++;\n}","input":"","why":"c بتبدأ 0 وبتزيد: 0,1,2 يعني 3 مرات.","out":"Hi\nHi\nHi\n"},{"type":"mcq","q":"كم مرة بينفذ جسم الـ loop؟ int i=0; while(i\u003c5){ i++; }","opts":["4","5","6","لا نهائي"],"a":1,"why":"i = 0,1,2,3,4 (5 قيم) والشرط بيصير false لما i = 5.","tcode":"int i = 1;\nwhile (i \u003c= 5) {\n    cout \u003c\u003c i \u003c\u003c \" \";\n    i++;\n}","tnote":"مثال توضيحي للفكرة"},{"type":"mcq","q":"شو وظيفة سطر التحديث (i++)؟","opts":["يطبع القيمة","يخلي الشرط يصير false بالنهاية","يعلن عن المتغير","يوقف البرنامج"],"a":1,"why":"بدون تحديث العداد بتضل قيمته ثابتة والـ loop ما بتخلص (infinite loop).","tcode":"int i = 1;\nwhile (i \u003c= 5) {\n    cout \u003c\u003c i \u003c\u003c \" \";\n    i++;\n}","tnote":"مثال توضيحي للفكرة"},{"type":"fill","q":"أكمل: اطبع 1 2 3","code":"int i = 1;\nwhile (i \u003c= 3) {\n    cout \u003c\u003c i \u003c\u003c \" \";\n    ___\n}","ans":["i++;","i=i+1;","++i;","i+=1;"],"why":"لازم نزيد i كل دورة.","input":"","ref":"int i = 1;\nwhile (i \u003c= 3) {\n    cout \u003c\u003c i \u003c\u003c \" \";\n    i++;\n}","refOut":"1 2 3 "},{"type":"bug","q":"وين المشكلة؟ المفروض يطبع 1 2 3","code":"int i = 1;\nwhile (i \u003c= 3) {\n    cout \u003c\u003c i \u003c\u003c \" \";\n}","opts":["الشرط غلط","ما في تحديث للعداد i","نسينا cout","i لازم تبدأ 0"],"a":1,"why":"i بتضل 1 للأبد: الشرط دايما true (infinite loop).","input":"","note":"","engNote":"البرنامج لف أكثر من اللازم: غالبا حلقة لا نهائية (infinite loop)"},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int i = 5;\nwhile (i \u003c 3) {\n    cout \u003c\u003c \"A\";\n    i++;\n}\ncout \u003c\u003c \"B\";","input":"","why":"الشرط false من البداية (5 \u003c 3)، فالجسم ما بينفذ ولا مرة. بيطبع B بس.","out":"B"},{"type":"write","q":"اقرأ n واطبع الأرقام من 1 إلى n مفصولة بمسافة.","ref":"#include \u003ciostream>\nusing namespace std;\nint main(){\n    int n; cin >> n;\n    int i = 1;\n    while (i \u003c= n) { cout \u003c\u003c i \u003c\u003c \" \"; i++; }\n    return 0;\n}","why":"counter يبدأ 1 وينتهي عند n.","tests":[{"in":"5","out":"1 2 3 4 5 "},{"in":"1","out":"1 "},{"in":"0","out":""},{"in":"8","out":"1 2 3 4 5 6 7 8 "}]}]},{"id":"4.2","unit":"4","title":"حلقة while","goal":"**الهدف:** تكتب وتتتبع while وتعرف إنها بتفحص الشرط **قبل** الجسم.","learn":[{"h":"الصيغة","t":"while (condition) {\n    body\n}\n","svg":"while"},{"h":"مثال: مجموع 1..4","code":"int i = 1, sum = 0;\nwhile (i \u003c= 4) {\n    sum += i;\n    i++;\n}\ncout \u003c\u003c sum;","dry":true,"out":"10"},{"h":"ملاحظة","t":"بما إن الشرط بينفحص أول، ممكن الجسم **ما ينفذ ولا مرة** (zero iterations). استعمل while لما ما بتعرف كم مرة."},{"h":"مثال: طول عدد (while مع division)","code":"int n = 345, count = 0;\nwhile (n > 0) {\n    n /= 10;\n    count++;\n}\ncout \u003c\u003c count;","dry":true,"tip":"n /= 10 بيحذف آخر رقم لأن القسمة صحيحة (integer division).","out":"3"}],"qs":[{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int i = 10;\nwhile (i > 0) {\n    cout \u003c\u003c i \u003c\u003c \" \";\n    i -= 3;\n}","input":"","why":"10، 7، 4، 1 ثم -2 فالشرط false.","out":"10 7 4 1 "},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int x = 1;\nwhile (x \u003c 100) {\n    x *= 2;\n}\ncout \u003c\u003c x;","input":"","why":"x: 1,2,4,8,16,32,64,128 -> 128 مش \u003c 100 فبيوقف. بيطبع 128.","out":"128"},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int n = 1234, s = 0;\nwhile (n > 0) {\n    s += n % 10;\n    n /= 10;\n}\ncout \u003c\u003c s;","input":"","why":"n%10 بتجيب آخر رقم: 4+3+2+1 = 10.","out":"10"},{"type":"mcq","q":"الـ while بتفحص الشرط…","opts":["بعد الجسم","قبل الجسم","مرة وحدة بس","ما بتفحصه"],"a":1,"why":"while = pre-test loop.","tcode":"int i = 1, sum = 0;\nwhile (i \u003c= 4) {\n    sum += i;\n    i++;\n}\ncout \u003c\u003c sum;","tnote":"مثال توضيحي للفكرة"},{"type":"mcq","q":"أي كود بيطبع Hello ولا مرة؟","opts":["int i=0; while(i\u003c1){cout\u003c\u003c\"Hello\";i++;}","int i=5; while(i\u003c1){cout\u003c\u003c\"Hello\";i++;}","int i=0; while(i\u003c3){cout\u003c\u003c\"Hello\";i++;}","int i=0; while(i\u003c=0){cout\u003c\u003c\"Hello\";i++;}"],"a":1,"why":"الشرط false من الأول.","tcode":"int i = 1, sum = 0;\nwhile (i \u003c= 4) {\n    sum += i;\n    i++;\n}\ncout \u003c\u003c sum;","tnote":"مثال توضيحي للفكرة"},{"type":"fill","q":"أكمل الشرط ليطبع 2 4 6 8","code":"int i = 2;\nwhile (___) {\n    cout \u003c\u003c i \u003c\u003c \" \";\n    i += 2;\n}","ans":["i\u003c=8","i \u003c= 8","i\u003c10","i \u003c 10","i\u003c9","i \u003c 9"],"why":"آخر قيمة 8 فنكمل طول ما i\u003c=8.","input":"","ref":"int i = 2;\nwhile (i\u003c=8) {\n    cout \u003c\u003c i \u003c\u003c \" \";\n    i += 2;\n}","refOut":"2 4 6 8 "},{"type":"bug","q":"المفروض يجمع 1..5 بس النتيجة 0. ليش؟","code":"int i = 1, sum = 0;\nwhile (i \u003c= 5);\n{\n    sum += i;\n    i++;\n}\ncout \u003c\u003c sum;","opts":["sum لازم تبدأ 1","في ; بعد while فالجسم ما بيوصل له (infinite)","i لازم تبدأ 0","cout بمكان غلط"],"a":1,"why":"الـ ; بعد while(…) هو جسم فاضي، فبتضل تدور للأبد والكتلة بعدها ما بتنفذ.","input":"","note":"","engNote":"البرنامج لف أكثر من اللازم: غالبا حلقة لا نهائية (infinite loop)"},{"type":"write","q":"اقرأ n واطبع مجموع الأرقام من 1 إلى n.","ref":"#include \u003ciostream>\nusing namespace std;\nint main(){\n    int n; cin >> n;\n    int i = 1, sum = 0;\n    while (i \u003c= n) { sum += i; i++; }\n    cout \u003c\u003c sum;\n    return 0;\n}","why":"accumulator اسمه sum.","tests":[{"in":"5","out":"15"},{"in":"10","out":"55"},{"in":"1","out":"1"},{"in":"0","out":"0"}]},{"type":"write","q":"اقرأ عدد موجب n واطبع عدد خاناته (digits) باستخدام while.","ref":"#include \u003ciostream>\nusing namespace std;\nint main(){\n    int n; cin >> n;\n    int c = 0;\n    while (n > 0) { n /= 10; c++; }\n    cout \u003c\u003c c;\n    return 0;\n}","why":"كل قسمة على 10 بتشيل خانة.","tests":[{"in":"345","out":"3"},{"in":"7","out":"1"},{"in":"1000","out":"4"},{"in":"99999","out":"5"}]}]},{"id":"4.3","unit":"4","title":"حلقة do-while","goal":"**الهدف:** تعرف إن do-while بتنفذ الجسم **مرة على الأقل**.","learn":[{"h":"الصيغة","t":"do { body } while (condition);  ← انتبه للـ ; بالآخر","svg":"dowhile"},{"h":"مثال","code":"int i = 10;\ndo {\n    cout \u003c\u003c i \u003c\u003c \" \";\n    i++;\n} while (i \u003c 5);","dry":true,"tip":"الشرط false من البداية، بس الجسم نفذ مرة لأنه بينفحص بالآخر.","out":"10 "},{"h":"متى نستعملها؟","t":"لما لازم ننفذ مرة قبل الفحص، مثل **القوائم (menu)** أو إعادة طلب إدخال حتى يكون صحيح."},{"h":"مثال: تحقق من الإدخال","code":"int x;\ndo {\n    cin >> x;\n} while (x \u003c 0);\ncout \u003c\u003c \"ok \" \u003c\u003c x;","input":"-5 -2 7","dry":true,"out":"ok 7"}],"qs":[{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int i = 5;\ndo {\n    cout \u003c\u003c i \u003c\u003c \" \";\n    i--;\n} while (i > 5);","input":"","why":"بينفذ مرة قبل ما يفحص: يطبع 5 وبعدين i=4 والشرط false.","out":"5 "},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int i = 1;\ndo {\n    cout \u003c\u003c i;\n    i++;\n} while (i \u003c= 3);","input":"","why":"1 2 3 مكتوبين لزق: 123.","out":"123"},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int n = 0, c = 0;\ndo {\n    c++;\n    n += 4;\n} while (n \u003c 10);\ncout \u003c\u003c c;","input":"","why":"n: 4 (c=1), 8 (c=2), 12 (c=3) ثم يوقف: 3.","out":"3"},{"type":"mcq","q":"الفرق الأساسي بين while و do-while؟","opts":["do-while أسرع","do-while بتنفذ الجسم مرة على الأقل","while ما بتحتاج شرط","ما في فرق"],"a":1,"why":"do-while = post-test.","tcode":"int i = 10;\ndo {\n    cout \u003c\u003c i \u003c\u003c \" \";\n    i++;\n} while (i \u003c 5);","tnote":"مثال توضيحي للفكرة"},{"type":"mcq","q":"شو الغلط؟ do { x++; } while (x \u003c 5)","opts":["ما في غلط","ناقص ; بعد الشرط","ناقص else","لازم for"],"a":1,"why":"do-while لازم تنتهي بـ ;","tcode":"int i = 10;\ndo {\n    cout \u003c\u003c i \u003c\u003c \" \";\n    i++;\n} while (i \u003c 5);","tnote":"مثال توضيحي للفكرة"},{"type":"fill","q":"أكمل: اطلب إدخال لحد ما يكون الرقم بين 1 و 10","code":"int x;\ndo {\n    cin >> x;\n} while (___);\ncout \u003c\u003c x;","ans":["x\u003c1||x>10","x \u003c 1 || x > 10","x\u003c1 || x>10","x\u003c=0||x>10","x \u003c= 0 || x > 10"],"why":"نكرر طول ما الرقم غلط: أقل من 1 أو أكبر من 10.","input":"0 11 5","ref":"int x;\ndo {\n    cin >> x;\n} while (x\u003c1||x>10);\ncout \u003c\u003c x;","refOut":"5"},{"type":"bug","q":"وين الغلط بالكود؟","code":"int i = 0;\ndo {\n    cout \u003c\u003c i;\n    i++;\n} while (i \u003c 3)\ncout \u003c\u003c \"done\";","opts":["ناقص ; بعد while(i\u003c3)","i لازم تبدأ 1","cout غلط","ما في غلط"],"a":0,"why":"compile error: expected ; after do-while.","input":"","note":"compile error","engNote":"متوقع ';' لكن لقيت 'cout' (هل نسيت ; ؟)"},{"type":"write","q":"اقرأ أرقام لحد ما تدخل رقم بين 1 و 10 واطبع الرقم المقبول.","ref":"#include \u003ciostream>\nusing namespace std;\nint main(){\n    int x;\n    do { cin >> x; } while (x \u003c 1 || x > 10);\n    cout \u003c\u003c x;\n    return 0;\n}","why":"نكرر القراءة طول ما غلط.","tests":[{"in":"0 11 7","out":"7"},{"in":"5","out":"5"},{"in":"-3 99 10 4","out":"10"}]}]},{"id":"4.4","unit":"4","title":"حلقة for","goal":"**الهدف:** تكتب for بدقة وتفهم ترتيب تنفيذ أجزائها الثلاثة.","learn":[{"h":"الصيغة","t":"for (init; condition; update) { body }","svg":"for"},{"h":"الترتيب","t":"1) init مرة وحدة فقط. 2) فحص الشرط. 3) الجسم. 4) update. بعدين نرجع لـ 2."},{"h":"مثال","code":"for (int i = 1; i \u003c= 3; i++) {\n    cout \u003c\u003c i * i \u003c\u003c \" \";\n}","dry":true,"out":"1 4 9 "},{"h":"عدّ تنازلي وخطوات مختلفة","code":"for (int i = 10; i >= 0; i -= 5) {\n    cout \u003c\u003c i \u003c\u003c \" \";\n}","dry":true,"tip":"ممكن تزيد بـ 2 أو تنقص. المهم الشرط يكون متوافق.","out":"10 5 0 "}],"qs":[{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"for (int i = 0; i \u003c 4; i++) {\n    cout \u003c\u003c i \u003c\u003c \" \";\n}","input":"","why":"0 1 2 3 (4 مش داخلة).","out":"0 1 2 3 "},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"for (int i = 1; i \u003c= 10; i += 3) {\n    cout \u003c\u003c i \u003c\u003c \" \";\n}","input":"","why":"1, 4, 7, 10.","out":"1 4 7 10 "},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"for (int i = 5; i >= 1; i--) {\n    cout \u003c\u003c i;\n}","input":"","why":"54321.","out":"54321"},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int s = 0;\nfor (int i = 1; i \u003c= 5; i++) {\n    s += i * 2;\n}\ncout \u003c\u003c s;","input":"","why":"2+4+6+8+10 = 30.","out":"30"},{"type":"mcq","q":"كم مرة بينفذ جسم for(int i=0;i\u003c=5;i++)؟","opts":["5","6","7","4"],"a":1,"why":"القيم 0..5 يعني 6 مرات.","tcode":"for (int i = 1; i \u003c= 3; i++) {\n    cout \u003c\u003c i * i \u003c\u003c \" \";\n}","tnote":"مثال توضيحي للفكرة"},{"type":"mcq","q":"أي جزء من for بينفذ مرة وحدة بس؟","opts":["condition","update","init","body"],"a":2,"why":"init بس بالبداية.","tcode":"for (int i = 1; i \u003c= 3; i++) {\n    cout \u003c\u003c i * i \u003c\u003c \" \";\n}","tnote":"مثال توضيحي للفكرة"},{"type":"fill","q":"أكمل: اطبع 2 4 6 8 10","code":"for (int i = 2; i \u003c= 10; ___) {\n    cout \u003c\u003c i \u003c\u003c \" \";\n}","ans":["i+=2","i += 2","i=i+2","i = i + 2"],"why":"الخطوة 2.","input":"","ref":"for (int i = 2; i \u003c= 10; i+=2) {\n    cout \u003c\u003c i \u003c\u003c \" \";\n}","refOut":"2 4 6 8 10 "},{"type":"bug","q":"المفروض يطبع 1..5 بس ما طبع شي","code":"for (int i = 1; i > 5; i++) {\n    cout \u003c\u003c i \u003c\u003c \" \";\n}","opts":["i++ غلط","الشرط i > 5 false من البداية: لازم i \u003c= 5","لازم while","int i غلط"],"a":1,"why":"لما الشرط false من أول مرة الجسم ما بينفذ.","input":"","note":"","engNote":"runs"},{"type":"write","q":"اقرأ n واطبع مضاعفات 3 من 3 إلى n (مفصولة بمسافة).","ref":"#include \u003ciostream>\nusing namespace std;\nint main(){\n    int n; cin >> n;\n    for (int i = 3; i \u003c= n; i += 3) cout \u003c\u003c i \u003c\u003c \" \";\n    return 0;\n}","why":"start 3 و step 3.","tests":[{"in":"10","out":"3 6 9 "},{"in":"2","out":""},{"in":"9","out":"3 6 9 "}]}]},{"id":"4.5","unit":"4","title":"الفرق بين الحلقات واختيار المناسبة","goal":"**الهدف:** تختار for / while / do-while حسب الحالة.","learn":[{"h":"جدول سريع","t":"**for**: عارف عدد التكرارات.\n**while**: ما بتعرف العدد، بتعتمد على شرط (ممكن صفر مرات).\n**do-while**: لازم مرة على الأقل (menu، تحقق إدخال)."},{"h":"نفس المهمة بالثلاثة (اطبع 1 2 3)","code":"for (int i = 1; i \u003c= 3; i++) cout \u003c\u003c i;\nint j = 1;\nwhile (j \u003c= 3) { cout \u003c\u003c j; j++; }\nint k = 1;\ndo { cout \u003c\u003c k; k++; } while (k \u003c= 3);","tip":"كلهم بيطبعوا 123 ثلاث مرات (123123123).","out":"123123123"}],"qs":[{"type":"mcq","q":"بدك تطبع أرقام من 1 لـ 50. الأنسب؟","opts":["for","do-while","while(true)","ما بتنفع"],"a":0,"why":"العدد معروف.","tcode":"for (int i = 1; i \u003c= 3; i++) cout \u003c\u003c i;\nint j = 1;\nwhile (j \u003c= 3) { cout \u003c\u003c j; j++; }\nint k = 1;\ndo { cout \u003c\u003c k; k++; } while (k \u003c= 3);","tnote":"مثال توضيحي للفكرة"},{"type":"mcq","q":"بدك تقرأ أرقام لحد ما المستخدم يدخل 0. الأنسب؟","opts":["for فقط","while أو do-while","if","switch"],"a":1,"why":"العدد غير معروف.","tcode":"for (int i = 1; i \u003c= 3; i++) cout \u003c\u003c i;\nint j = 1;\nwhile (j \u003c= 3) { cout \u003c\u003c j; j++; }\nint k = 1;\ndo { cout \u003c\u003c k; k++; } while (k \u003c= 3);","tnote":"مثال توضيحي للفكرة"},{"type":"mcq","q":"menu لازم تظهر مرة على الأقل. الأنسب؟","opts":["for","while","do-while","if"],"a":2,"why":"post-test.","tcode":"for (int i = 1; i \u003c= 3; i++) cout \u003c\u003c i;\nint j = 1;\nwhile (j \u003c= 3) { cout \u003c\u003c j; j++; }\nint k = 1;\ndo { cout \u003c\u003c k; k++; } while (k \u003c= 3);","tnote":"مثال توضيحي للفكرة"},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int i = 3;\nwhile (i \u003c 3) cout \u003c\u003c \"W\";\ndo cout \u003c\u003c \"D\"; while (i \u003c 3);\nfor (; i \u003c 3;) cout \u003c\u003c \"F\";","input":"","why":"while: صفر. do-while: مرة (D). for: صفر. الناتج D.","out":"D"},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"for (int i = 0; i \u003c 3; i++) cout \u003c\u003c i;\nint j = 0;\nwhile (j \u003c 3) { cout \u003c\u003c j; j++; }","input":"","why":"012012.","out":"012012"},{"type":"fill","q":"حوّل for إلى while: أكمل السطر","code":"int i = 1;\nwhile (___) {\n    cout \u003c\u003c i \u003c\u003c \" \";\n    i++;\n}\n// نفس: for(int i=1;i\u003c=5;i++)","ans":["i\u003c=5","i \u003c= 5","i\u003c6","i \u003c 6"],"why":"شرط for نفسه.","input":"","ref":"int i = 1;\nwhile (i\u003c=5) {\n    cout \u003c\u003c i \u003c\u003c \" \";\n    i++;\n}\n// نفس: for(int i=1;i\u003c=5;i++)","refOut":"1 2 3 4 5 "},{"type":"bug","q":"أي سطر غلط ليطبع 1..3 مرة وحدة؟","code":"int i = 1;\nfor (int i = 1; i \u003c= 3; i++) {\n    cout \u003c\u003c i;\n}\ncout \u003c\u003c i;","opts":["ما في غلط، بس آخر cout بيطبع i الخارجية وهي 1","لازم do-while","i معرفة مرتين فمستحيل","cout غلط"],"a":0,"why":"الـ i داخل for متغير جديد (scope خاص). الأخيرة هي i الخارجية = 1. الناتج 1231.","input":"","note":"","engNote":"runs"},{"type":"write","q":"اقرأ n واطبع من n نزولا إلى 1 (مفصولة بمسافة).","ref":"#include \u003ciostream>\nusing namespace std;\nint main(){\n    int n; cin >> n;\n    for (int i = n; i >= 1; i--) cout \u003c\u003c i \u003c\u003c \" \";\n    return 0;\n}","why":"","tests":[{"in":"5","out":"5 4 3 2 1 "},{"in":"1","out":"1 "},{"in":"3","out":"3 2 1 "}]}]},{"id":"4.6","unit":"4","title":"Counter و Accumulator","goal":"**الهدف:** تفرق بين اللي بيعد (counter) واللي بيجمع (accumulator).","learn":[{"h":"الفرق","t":"**counter**: بيزيد 1 كل مرة (أو بقيمة ثابتة): بنعد كم عنصر حقق شرط.\n**accumulator**: بيجمع/بيضرب قيمة متغيرة: sum += x أو product *= x."},{"h":"قاعدة الذهب","t":"قيمة البداية: للجمع **0**، للضرب **1**، للعدّ **0**. غلط بالبداية = نتيجة غلط."},{"h":"مثال: عدّ ومجموع الأرقام الزوجية","code":"int sum = 0, cnt = 0;\nfor (int i = 1; i \u003c= 6; i++) {\n    if (i % 2 == 0) {\n        sum += i;\n        cnt++;\n    }\n}\ncout \u003c\u003c sum \u003c\u003c \" \" \u003c\u003c cnt;","dry":true,"out":"12 3"}],"qs":[{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int p = 1;\nfor (int i = 1; i \u003c= 4; i++) p *= i;\ncout \u003c\u003c p;","input":"","why":"1*1*2*3*4=24.","out":"24"},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int s = 0;\nfor (int i = 1; i \u003c= 3; i++) s += i * i;\ncout \u003c\u003c s;","input":"","why":"1+4+9=14.","out":"14"},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int c = 0;\nfor (int i = 1; i \u003c= 10; i++) {\n    if (i % 3 == 0) c++;\n}\ncout \u003c\u003c c;","input":"","why":"3,6,9 = 3 مرات.","out":"3"},{"type":"mcq","q":"قيمة بداية متغير الضرب (product)؟","opts":["0","1","-1","أي قيمة"],"a":1,"why":"0 بيخلي كل شي 0.","tcode":"int sum = 0, cnt = 0;\nfor (int i = 1; i \u003c= 6; i++) {\n    if (i % 2 == 0) {\n        sum += i;\n        cnt++;\n    }\n}\ncout \u003c\u003c sum \u003c\u003c \" \" \u003c\u003c cnt;","tnote":"مثال توضيحي للفكرة"},{"type":"mcq","q":"s += 5 ومثلا s = 2؟ الناتج؟","opts":["5","7","10","2"],"a":1,"why":"s = s + 5.","tcode":"int sum = 0, cnt = 0;\nfor (int i = 1; i \u003c= 6; i++) {\n    if (i % 2 == 0) {\n        sum += i;\n        cnt++;\n    }\n}\ncout \u003c\u003c sum \u003c\u003c \" \" \u003c\u003c cnt;","tnote":"مثال توضيحي للفكرة"},{"type":"fill","q":"أكمل: اجمع أرقام 1..5","code":"int s = ___;\nfor (int i = 1; i \u003c= 5; i++) s += i;\ncout \u003c\u003c s;","ans":["0"],"why":"نبدأ من 0 لأن 0 محايد الجمع.","input":"","ref":"int s = 0;\nfor (int i = 1; i \u003c= 5; i++) s += i;\ncout \u003c\u003c s;","refOut":"15"},{"type":"bug","q":"المفروض 5! = 120 بس بيطلع 0","code":"int f = 0;\nfor (int i = 1; i \u003c= 5; i++) f *= i;\ncout \u003c\u003c f;","opts":["f لازم تبدأ 1","i لازم تبدأ 0","cout غلط","لازم while"],"a":0,"why":"0 × أي شي = 0.","input":"","note":"","engNote":"runs"},{"type":"write","q":"اقرأ n واطبع عدد الأعداد الزوجية من 1 إلى n.","ref":"#include \u003ciostream>\nusing namespace std;\nint main(){\n    int n, c = 0; cin >> n;\n    for (int i = 1; i \u003c= n; i++) if (i % 2 == 0) c++;\n    cout \u003c\u003c c;\n    return 0;\n}","why":"counter شرطي.","tests":[{"in":"10","out":"5"},{"in":"1","out":"0"},{"in":"7","out":"3"}]},{"type":"write","q":"اقرأ n واطبع مجموع مربعات 1..n.","ref":"#include \u003ciostream>\nusing namespace std;\nint main(){\n    int n, s = 0; cin >> n;\n    for (int i = 1; i \u003c= n; i++) s += i * i;\n    cout \u003c\u003c s;\n    return 0;\n}","why":"","tests":[{"in":"3","out":"14"},{"in":"5","out":"55"},{"in":"1","out":"1"}]}]},{"id":"4.7","unit":"4","title":"Infinite loops (حلقات لا نهائية)","goal":"**الهدف:** تعرف أسباب الـ infinite loop وتصلحها.","learn":[{"h":"الأسباب الشائعة","t":"1) نسيان update.\n2) update بالاتجاه الغلط (i-- بدل i++).\n3) شرط دايما true.\n4) `;` بعد while/for.\n5) `=` بدل `==` بالشرط."},{"h":"مثال: update غلط","code":"int i = 1;\nwhile (i \u003c= 3) {\n    cout \u003c\u003c i;\n    i--;\n}","dry":true,"warn":"المحاكي بيوقف بعد حد أقصى للخطوات (هون التتبع بيوقف). على جهازك الحقيقي البرنامج بيضل شغال.","out":""},{"h":"هل ممكن نقصدها؟","t":"أيوا: `while(true)` مع `break` نمط شائع (مثلا سيرفر أو قراءة إدخال لحد شرط خروج)."}],"qs":[{"type":"mcq","q":"أي loop لا نهائية؟","opts":["for(int i=0;i\u003c3;i++)","int i=0; while(i\u003c3) cout\u003c\u003ci;","int i=0; while(i\u003c3){cout\u003c\u003ci;i++;}","do{}while(false);"],"a":1,"why":"ما في i++.","tcode":"int i = 1;\nwhile (i \u003c= 3) {\n    cout \u003c\u003c i;\n    i--;\n}","tnote":"مثال توضيحي للفكرة"},{"type":"mcq","q":"for(int i=10;i>0;i++) المشكلة؟","opts":["ما في مشكلة","i بتزيد فالشرط دايما true (قبل overflow)","الشرط غلط syntax","i لازم 0"],"a":1,"why":"الاتجاه غلط.","tcode":"int i = 1;\nwhile (i \u003c= 3) {\n    cout \u003c\u003c i;\n    i--;\n}","tnote":"مثال توضيحي للفكرة"},{"type":"bug","q":"ليش لا نهائية؟","code":"int i = 0;\nwhile (i \u003c 5);\n{\n    i++;\n}","opts":["الـ ; بعد while","i لازم 1","cout ناقص","الأقواس غلط"],"a":0,"why":"جسم فاضي يدور للأبد.","input":"","note":"","engNote":"البرنامج لف أكثر من اللازم: غالبا حلقة لا نهائية (infinite loop)"},{"type":"bug","q":"ليش لا نهائية؟","code":"int x = 5;\nwhile (x = 5) {\n    cout \u003c\u003c x;\n    x--;\n}","opts":["= بدل ==: الشرط بيعمل assignment ودائما 5 (true)","x لازم 0","cout غلط","ما في مشكلة"],"a":0,"why":"x=5 بيعطي 5 يعني true فبيرجع x لـ 5 كل دورة.","input":"","note":"","engNote":"البرنامج لف أكثر من اللازم: غالبا حلقة لا نهائية (infinite loop)"},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int i = 0;\nwhile (true) {\n    cout \u003c\u003c i;\n    i++;\n    if (i == 3) break;\n}","input":"","why":"while(true) مع break: 012.","out":"012"},{"type":"fill","q":"أكمل شرط الخروج","code":"int n = 0;\nwhile (true) {\n    n += 2;\n    if (___) break;\n}\ncout \u003c\u003c n;","ans":["n>=6","n == 6","n==6","n>5","n > 5","n >= 6"],"why":"ليوقف عند 6 (الناتج 6).","input":"","ref":"int n = 0;\nwhile (true) {\n    n += 2;\n    if (n>=6) break;\n}\ncout \u003c\u003c n;","refOut":"6"},{"type":"mcq","q":"لو شغّلت infinite loop على جهازك، كيف توقف البرنامج؟","opts":["ما في طريقة","Ctrl + C بالـ terminal","اطفي النت","اكتب exit"],"a":1,"why":"","tcode":"int i = 1;\nwhile (i \u003c= 3) {\n    cout \u003c\u003c i;\n    i--;\n}","tnote":"مثال توضيحي للفكرة"},{"type":"write","q":"اقرأ أرقام لحد ما تقرأ 0 (sentinel) واطبع مجموعها (بدون الصفر) باستخدام while(true) و break.","ref":"#include \u003ciostream>\nusing namespace std;\nint main(){\n    int x, s = 0;\n    while (true) { cin >> x; if (x == 0) break; s += x; }\n    cout \u003c\u003c s;\n    return 0;\n}","why":"","tests":[{"in":"3 4 5 0","out":"12"},{"in":"0","out":"0"},{"in":"10 0 99","out":"10"},{"in":"-2 2 7 0","out":"7"}]}]},{"id":"4.8","unit":"4","title":"break و continue","goal":"**الهدف:** تفرق: break بيطلع من الـ loop، continue بيتخطى الدورة الحالية بس.","learn":[{"h":"الفرق","t":"**break**: اطلع من الحلقة نهائيا.\n**continue**: روح للدورة الجاية (بالـ for بينفذ update أول)."},{"h":"continue","code":"for (int i = 1; i \u003c= 5; i++) {\n    if (i == 3) continue;\n    cout \u003c\u003c i \u003c\u003c \" \";\n}","dry":true,"out":"1 2 4 5 "},{"h":"break","code":"for (int i = 1; i \u003c= 5; i++) {\n    if (i == 3) break;\n    cout \u003c\u003c i \u003c\u003c \" \";\n}","dry":true,"out":"1 2 "},{"h":"فخ مشهور","t":"بحلقة while، لو حطيت `continue` قبل `i++` بتصير infinite loop! لأن التحديث ما بيتنفذ.","warn":"بالـ for الـ update بيتنفذ حتى بعد continue."}],"qs":[{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"for (int i = 1; i \u003c= 6; i++) {\n    if (i % 2 == 0) continue;\n    cout \u003c\u003c i;\n}","input":"","why":"يتخطى الزوجي: 135.","out":"135"},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"for (int i = 1; i \u003c= 6; i++) {\n    if (i == 4) break;\n    cout \u003c\u003c i;\n}","input":"","why":"123.","out":"123"},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int s = 0;\nfor (int i = 1; i \u003c= 10; i++) {\n    if (i % 3 == 0) continue;\n    if (i > 8) break;\n    s += i;\n}\ncout \u003c\u003c s;","input":"","why":"يجمع 1,2,4,5,7,8 = 27. عند 9 continue، عند 10 break.","out":"27"},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"for (int i = 1; i \u003c= 3; i++) {\n    for (int j = 1; j \u003c= 3; j++) {\n        if (j == 2) break;\n        cout \u003c\u003c i \u003c\u003c j \u003c\u003c \" \";\n    }\n}","input":"","why":"break بيطلع من الداخلية فقط: 11 21 31.","out":"11 21 31 "},{"type":"mcq","q":"continue بحلقة while قبل i++ ممكن يسبب؟","opts":["خطأ compile","infinite loop","يطلع من الحلقة","ما في تأثير"],"a":1,"why":"التحديث ما بينفذ.","tcode":"for (int i = 1; i \u003c= 5; i++) {\n    if (i == 3) continue;\n    cout \u003c\u003c i \u003c\u003c \" \";\n}","tnote":"مثال توضيحي للفكرة"},{"type":"mcq","q":"break داخل nested loop بيطلع من؟","opts":["كل الحلقات","الحلقة الأقرب (الداخلية)","البرنامج","الخارجية فقط"],"a":1,"why":"","tcode":"for (int i = 1; i \u003c= 5; i++) {\n    if (i == 3) continue;\n    cout \u003c\u003c i \u003c\u003c \" \";\n}","tnote":"مثال توضيحي للفكرة"},{"type":"fill","q":"اطبع الأرقام 1..10 عدا 5","code":"for (int i = 1; i \u003c= 10; i++) {\n    if (i == 5) ___;\n    cout \u003c\u003c i \u003c\u003c \" \";\n}","ans":["continue"],"why":"continue بيتخطى الطباعة لـ 5.","input":"","ref":"for (int i = 1; i \u003c= 10; i++) {\n    if (i == 5) continue;\n    cout \u003c\u003c i \u003c\u003c \" \";\n}","refOut":"1 2 3 4 6 7 8 9 10 "},{"type":"write","q":"اقرأ n واطبع أول رقم من 1 إلى n بيقبل القسمة على 7 (بدون أي طباعة لو ما في).","ref":"#include \u003ciostream>\nusing namespace std;\nint main(){\n    int n; cin >> n;\n    for (int i = 1; i \u003c= n; i++) if (i % 7 == 0) { cout \u003c\u003c i; break; }\n    return 0;\n}","why":"","tests":[{"in":"20","out":"7"},{"in":"5","out":""},{"in":"7","out":"7"}]}]},{"id":"4.9","unit":"4","section":"حلقات متداخلة وأنماط","title":"Nested loops","goal":"**الهدف:** تفهم إن الحلقة الداخلية بتكمل كاملة لكل دورة من الخارجية.","learn":[{"h":"الفكرة","t":"الخارجية = **الصفوف**، الداخلية = **الأعمدة**. لو الخارجية 3 والداخلية 4 → الجسم الداخلي بينفذ 3×4 = 12 مرة."},{"h":"مثال","code":"for (int i = 1; i \u003c= 2; i++) {\n    for (int j = 1; j \u003c= 3; j++) {\n        cout \u003c\u003c i \u003c\u003c \",\" \u003c\u003c j \u003c\u003c \" \";\n    }\n}","dry":true,"out":"1,1 1,2 1,3 2,1 2,2 2,3 "},{"h":"جدول بشكل صفوف","code":"for (int i = 1; i \u003c= 3; i++) {\n    for (int j = 1; j \u003c= 3; j++) {\n        cout \u003c\u003c i * j \u003c\u003c \" \";\n    }\n    cout \u003c\u003c endl;\n}","dry":true,"tip":"cout \u003c\u003c endl بعد الداخلية = سطر جديد بعد كل صف.","out":"1 2 3 \n2 4 6 \n3 6 9 \n"}],"qs":[{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"for (int i = 1; i \u003c= 2; i++) {\n    for (int j = 1; j \u003c= 2; j++) {\n        cout \u003c\u003c i \u003c\u003c j \u003c\u003c \" \";\n    }\n}","input":"","why":"11 12 21 22.","out":"11 12 21 22 "},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int c = 0;\nfor (int i = 0; i \u003c 3; i++)\n    for (int j = 0; j \u003c 4; j++)\n        c++;\ncout \u003c\u003c c;","input":"","why":"3×4 = 12.","out":"12"},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"for (int i = 1; i \u003c= 3; i++) {\n    for (int j = 1; j \u003c= i; j++) cout \u003c\u003c j;\n    cout \u003c\u003c \"\\n\";\n}","input":"","why":"الداخلية بتعتمد على i: 1، 12، 123 كل وحدة بسطر.","out":"1\n12\n123\n"},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int s = 0;\nfor (int i = 1; i \u003c= 3; i++)\n    for (int j = 1; j \u003c= 3; j++)\n        if (i == j) s += i;\ncout \u003c\u003c s;","input":"","why":"القطر: 1+2+3=6.","out":"6"},{"type":"mcq","q":"خارجية 5 وداخلية 6، كم مرة ينفذ الجسم الداخلي؟","opts":["11","30","56","6"],"a":1,"why":"5×6.","tcode":"for (int i = 1; i \u003c= 2; i++) {\n    for (int j = 1; j \u003c= 3; j++) {\n        cout \u003c\u003c i \u003c\u003c \",\" \u003c\u003c j \u003c\u003c \" \";\n    }\n}","tnote":"مثال توضيحي للفكرة"},{"type":"mcq","q":"أين نحط cout\u003c\u003cendl لطباعة كل صف بسطر؟","opts":["داخل الداخلية","بعد الداخلية وداخل الخارجية","بعد الخارجية","قبل الخارجية"],"a":1,"why":"","tcode":"for (int i = 1; i \u003c= 2; i++) {\n    for (int j = 1; j \u003c= 3; j++) {\n        cout \u003c\u003c i \u003c\u003c \",\" \u003c\u003c j \u003c\u003c \" \";\n    }\n}","tnote":"مثال توضيحي للفكرة"},{"type":"fill","q":"أكمل: داخلية تطبع 4 نجوم","code":"for (int i = 1; i \u003c= 2; i++) {\n    for (int j = 1; j \u003c= ___; j++) cout \u003c\u003c \"*\";\n    cout \u003c\u003c endl;\n}","ans":["4"],"why":"4 أعمدة.","input":"","ref":"for (int i = 1; i \u003c= 2; i++) {\n    for (int j = 1; j \u003c= 4; j++) cout \u003c\u003c \"*\";\n    cout \u003c\u003c endl;\n}","refOut":"****\n****\n"},{"type":"bug","q":"المفروض 3 صفوف كل صف 3 نجوم، لكن كله بسطر واحد","code":"for (int i = 1; i \u003c= 3; i++) {\n    for (int j = 1; j \u003c= 3; j++) {\n        cout \u003c\u003c \"*\";\n        cout \u003c\u003c endl;\n    }\n}","opts":["endl مكان غلط: لازم بعد الداخلية","j لازم 0","الشرط غلط","نسي ;"],"a":0,"why":"هذا الكود بيطبع 9 أسطر! endl داخل الداخلية.","input":"","note":"","engNote":"runs"},{"type":"write","q":"اقرأ n واطبع مربع نجوم n×n.","ref":"#include \u003ciostream>\nusing namespace std;\nint main(){\n    int n; cin >> n;\n    for (int i = 0; i \u003c n; i++) { for (int j = 0; j \u003c n; j++) cout \u003c\u003c \"*\"; cout \u003c\u003c endl; }\n    return 0;\n}","why":"","tests":[{"in":"3","out":"***\n***\n***\n"},{"in":"1","out":"*\n"},{"in":"4","out":"****\n****\n****\n****\n"}]}]},{"id":"4.10","unit":"4","title":"طباعة الأشكال والأنماط (Patterns)","goal":"**الهدف:** تبني pattern: سطر = i، وعدد الأعمدة = علاقة بـ i.","learn":[{"h":"طريقة التفكير","t":"1) كم صف؟ 2) بكل صف كم عنصر (بدلالة i)؟ 3) في فراغات قبلها؟ (n-i)."},{"h":"مثلث نجوم","code":"int n = 4;\nfor (int i = 1; i \u003c= n; i++) {\n    for (int j = 1; j \u003c= i; j++) cout \u003c\u003c \"*\";\n    cout \u003c\u003c endl;\n}","dry":true,"out":"*\n**\n***\n****\n"},{"h":"هرم (فراغات + نجوم)","code":"int n = 3;\nfor (int i = 1; i \u003c= n; i++) {\n    for (int s = 1; s \u003c= n - i; s++) cout \u003c\u003c \" \";\n    for (int k = 1; k \u003c= 2 * i - 1; k++) cout \u003c\u003c \"*\";\n    cout \u003c\u003c endl;\n}","out":"  *\n ***\n*****\n"}],"qs":[{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"for (int i = 3; i >= 1; i--) {\n    for (int j = 1; j \u003c= i; j++) cout \u003c\u003c \"*\";\n    cout \u003c\u003c endl;\n}","input":"","why":"***، **، *","out":"***\n**\n*\n"},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"for (int i = 1; i \u003c= 3; i++) {\n    for (int j = 1; j \u003c= i; j++) cout \u003c\u003c i;\n    cout \u003c\u003c endl;\n}","input":"","why":"1 / 22 / 333","out":"1\n22\n333\n"},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"for (int i = 1; i \u003c= 3; i++) {\n    for (int j = 3; j >= i; j--) cout \u003c\u003c j;\n    cout \u003c\u003c endl;\n}","input":"","why":"321 / 32 / 3","out":"321\n32\n3\n"},{"type":"mcq","q":"هرم ارتفاعه n: كم نجمة بالصف i؟","opts":["i","2*i-1","n-i","2*i"],"a":1,"why":"1,3,5,…","tcode":"int n = 4;\nfor (int i = 1; i \u003c= n; i++) {\n    for (int j = 1; j \u003c= i; j++) cout \u003c\u003c \"*\";\n    cout \u003c\u003c endl;\n}","tnote":"مثال توضيحي للفكرة"},{"type":"mcq","q":"بهرم ارتفاعه n كم فراغ قبل نجوم الصف i؟","opts":["i","n-i","n","2i"],"a":1,"why":"","tcode":"int n = 4;\nfor (int i = 1; i \u003c= n; i++) {\n    for (int j = 1; j \u003c= i; j++) cout \u003c\u003c \"*\";\n    cout \u003c\u003c endl;\n}","tnote":"مثال توضيحي للفكرة"},{"type":"fill","q":"أكمل: مثلث 1 / 12 / 123","code":"for (int i = 1; i \u003c= 3; i++) {\n    for (int j = 1; j \u003c= ___; j++) cout \u003c\u003c j;\n    cout \u003c\u003c endl;\n}","ans":["i"],"why":"عدد الأعمدة = رقم الصف.","input":"","ref":"for (int i = 1; i \u003c= 3; i++) {\n    for (int j = 1; j \u003c= i; j++) cout \u003c\u003c j;\n    cout \u003c\u003c endl;\n}","refOut":"1\n12\n123\n"},{"type":"write","q":"اقرأ n واطبع مثلث نجوم (صف i فيه i نجمة).","ref":"#include \u003ciostream>\nusing namespace std;\nint main(){\n    int n; cin >> n;\n    for (int i = 1; i \u003c= n; i++) { for (int j = 1; j \u003c= i; j++) cout \u003c\u003c \"*\"; cout \u003c\u003c endl; }\n    return 0;\n}","why":"","tests":[{"in":"3","out":"*\n**\n***\n"},{"in":"1","out":"*\n"},{"in":"5","out":"*\n**\n***\n****\n*****\n"}]},{"type":"write","q":"اقرأ n واطبع هرم نجوم n صفوف (فراغات ثم 2i-1 نجمة).","ref":"#include \u003ciostream>\nusing namespace std;\nint main(){\n    int n; cin >> n;\n    for (int i = 1; i \u003c= n; i++) { for (int s = 1; s \u003c= n - i; s++) cout \u003c\u003c \" \"; for (int k = 1; k \u003c= 2*i-1; k++) cout \u003c\u003c \"*\"; cout \u003c\u003c endl; }\n    return 0;\n}","why":"","tests":[{"in":"3","out":"  *\n ***\n*****\n"},{"in":"1","out":"*\n"},{"in":"4","out":"   *\n  ***\n *****\n*******\n"}]}]},{"id":"4.11","unit":"4","title":"تتبع الحلقات باليد (Dry Run)","goal":"**الهدف:** تتقن جدول التتبع: عمود لكل متغير + عمود للـ output.","learn":[{"h":"الطريقة","t":"ارسم جدول: سطر لكل iteration، وعمود لكل متغير (قيمته **بعد** الدورة) وعمود للناتج. افحص الشرط قبل كل دورة."},{"h":"مثال للتتبع","code":"int x = 1, y = 10;\nwhile (x \u003c y) {\n    x += 2;\n    y -= 1;\n}\ncout \u003c\u003c x \u003c\u003c \" \" \u003c\u003c y;","dry":true,"tip":"لاحظ وين تغيرت x و y بكل خطوة.","out":"7 7"}],"qs":[{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int x = 1, y = 10;\nwhile (x \u003c y) {\n    x += 2;\n    y -= 1;\n}\ncout \u003c\u003c x \u003c\u003c \" \" \u003c\u003c y;","input":"","why":"(1,10)->(3,9)->(5,8)->(7,7) يوقف. 7 7.","out":"7 7"},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int a = 2, n = 0;\nwhile (a \u003c 50) {\n    a = a * a;\n    n++;\n}\ncout \u003c\u003c a \u003c\u003c \" \" \u003c\u003c n;","input":"","why":"2->4->16->256: n=3. 256 3.","out":"256 3"},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int s = 0;\nfor (int i = 1; i \u003c= 4; i++) {\n    s = s * 2 + i;\n}\ncout \u003c\u003c s;","input":"","why":"1, 4, 11, 26.","out":"26"},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int a = 0, b = 1;\nfor (int i = 0; i \u003c 4; i++) {\n    int t = a + b;\n    a = b;\n    b = t;\n}\ncout \u003c\u003c a \u003c\u003c \" \" \u003c\u003c b;","input":"","why":"(0,1)->(1,1)->(1,2)->(2,3)->(3,5): 3 5.","out":"3 5"},{"type":"mcq","q":"بجدول التتبع، متى نفحص الشرط؟","opts":["بعد الجسم دائما","قبل كل دورة (بـ while/for)","مرة وحدة","ما بنفحصه"],"a":1,"why":"","tcode":"int x = 1, y = 10;\nwhile (x \u003c y) {\n    x += 2;\n    y -= 1;\n}\ncout \u003c\u003c x \u003c\u003c \" \" \u003c\u003c y;","tnote":"مثال توضيحي للفكرة"},{"type":"mcq","q":"شو عدد الـ iterations؟ for(int i=2;i\u003c20;i+=5)","opts":["3","4","5","18"],"a":1,"why":"2,7,12,17.","tcode":"int x = 1, y = 10;\nwhile (x \u003c y) {\n    x += 2;\n    y -= 1;\n}\ncout \u003c\u003c x \u003c\u003c \" \" \u003c\u003c y;","tnote":"مثال توضيحي للفكرة"},{"type":"fill","q":"أكمل: المجموع لازم يطلع 6","code":"int s = 0;\nfor (int i = 1; i \u003c= 3; i++) s += ___;\ncout \u003c\u003c s;","ans":["i"],"why":"1+2+3 = 6.","input":"","ref":"int s = 0;\nfor (int i = 1; i \u003c= 3; i++) s += i;\ncout \u003c\u003c s;","refOut":"6"},{"type":"write","q":"اقرأ n واطبع حدود المتتالية: x=1 ثم x=x*2+1 لعدد n مرة (كل حد بمسافة).","ref":"#include \u003ciostream>\nusing namespace std;\nint main(){\n    int n; cin >> n; int x = 1;\n    for (int i = 0; i \u003c n; i++) { cout \u003c\u003c x \u003c\u003c \" \"; x = x * 2 + 1; }\n    return 0;\n}","why":"","tests":[{"in":"4","out":"1 3 7 15 "},{"in":"1","out":"1 "},{"in":"6","out":"1 3 7 15 31 63 "}]}]},{"id":"4.12","unit":"4","title":"اكتشاف أخطاء الحلقات","goal":"**الهدف:** تلاقي الأخطاء الشائعة: off-by-one، ; زيادة، شرط غلط، مكان تعريف.","learn":[{"h":"قائمة الفحص","t":"1) هل بداية العداد صحيحة (0 ولا 1)؟\n2) `\u003c` ولا `\u003c=`؟ (off-by-one)\n3) هل في `;` بعد for/while؟\n4) هل التحديث بالاتجاه الصح؟\n5) accumulator مبدوء صح؟\n6) تعريف المتغير داخل/خارج الحلقة؟"},{"h":"مثال off-by-one","code":"for (int i = 1; i \u003c 5; i++) cout \u003c\u003c i;","tip":"بيطبع 1234 مش 12345: لازم \u003c= 5.","out":"1234"}],"qs":[{"type":"bug","q":"المفروض يطبع 1..5","code":"for (int i = 1; i \u003c 5; i++) {\n    cout \u003c\u003c i \u003c\u003c \" \";\n}","opts":["الشرط لازم i \u003c= 5 (off-by-one)","i لازم 0","i-- بدل i++","ما في خطأ"],"a":0,"why":"بيطبع 1..4 فقط.","input":"","note":"","engNote":"runs"},{"type":"bug","q":"المفروض يجمع 1..4 = 10","code":"int sum;\nfor (int i = 1; i \u003c= 4; i++) sum += i;\ncout \u003c\u003c sum;","opts":["sum ما اتبدأت بـ 0 (قيمة عشوائية)","i غلط","الشرط غلط","cout غلط"],"a":0,"why":"uninitialized.","input":"","note":"","engNote":"runs"},{"type":"bug","q":"المفروض يطبع كلمة Hi ثلاث مرات","code":"for (int i = 0; i \u003c 3; i++);\n{\n    cout \u003c\u003c \"Hi\";\n}","opts":["; بعد for بتخلي الجسم فاضي وبتطبع Hi مرة وحدة","i لازم 1","الشرط غلط","ما في خطأ"],"a":0,"why":"الناتج Hi مرة واحدة.","input":"","note":"","engNote":"runs"},{"type":"bug","q":"المفروض يطبع 10 9 ... 1","code":"for (int i = 10; i >= 1; i++) {\n    cout \u003c\u003c i \u003c\u003c \" \";\n}","opts":["i++ لازم i--","الشرط غلط","i لازم 0","cout غلط"],"a":0,"why":"infinite (حتى overflow).","input":"","note":"","engNote":"البرنامج لف أكثر من اللازم: غالبا حلقة لا نهائية (infinite loop)"},{"type":"bug","q":"المفروض يطبع مجموع 1..n","code":"int n = 5, s = 0;\nfor (int i = 0; i \u003c= n; i++) {\n    s = i;\n}\ncout \u003c\u003c s;","opts":["s = i لازم s += i","int s غلط","الحلقة غلط","ما في خطأ"],"a":0,"why":"بيطلع 5 مش 15.","input":"","note":"","engNote":"runs"},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"for (int i = 1; i \u003c 5; i++) cout \u003c\u003c i;","input":"","why":"1234 لأن \u003c مش \u003c=.","out":"1234"},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"for (int i = 0; i \u003c 3; i++);\ncout \u003c\u003c \"x\";","input":"","why":"الـ ; بتخلي الجسم فاضي، cout بعد الحلقة: x.","out":"x"},{"type":"mcq","q":"أكثر خطأ شائع بالحدود (بداية/نهاية) اسمه؟","opts":["Overflow","Off-by-one","Segmentation","Syntax"],"a":1,"why":"","tcode":"for (int i = 1; i \u003c 5; i++) cout \u003c\u003c i;","tnote":"مثال توضيحي للفكرة"}]},{"id":"4.13","unit":"4","title":"حلقات الإدخال و Sentinel (إضافي)","extra":true,"goal":"**الهدف:** قراءة بيانات بعدد غير معروف.","learn":[{"h":"Sentinel","t":"قيمة خاصة (مثل 0 أو -1) بتعني \"خلصنا\". بنقرأ ونتحقق منها قبل ما نعالج."},{"h":"مثال","code":"int x, s = 0;\ncin >> x;\nwhile (x != -1) {\n    s += x;\n    cin >> x;\n}\ncout \u003c\u003c s;","input":"4 6 -1","dry":true,"tip":"لاحظ القراءة قبل الحلقة وآخر الجسم (read-ahead).","out":"10"},{"h":"بالعدد المعروف","code":"int n; cin >> n;\nint s = 0;\nfor (int i = 0; i \u003c n; i++) { int x; cin >> x; s += x; }\ncout \u003c\u003c s;","input":"3 10 20 30","out":"60"}],"qs":[{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int x, s = 0;\ncin >> x;\nwhile (x != -1) {\n    s += x;\n    cin >> x;\n}\ncout \u003c\u003c s;","input":"4 6 -1","why":"4+6=10 والـ -1 ما تضاف.","out":"10"},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int n, c = 0, x;\ncin >> n;\nfor (int i = 0; i \u003c n; i++) {\n    cin >> x;\n    if (x > 5) c++;\n}\ncout \u003c\u003c c;","input":"4 1 9 6 3","why":"9 و 6 فقط: 2.","out":"2"},{"type":"mcq","q":"بالـ sentinel وين الغلط لو ما قرأنا داخل الحلقة؟","opts":["infinite loop","ما في مشكلة","compile error","بيطبع صفر"],"a":0,"why":"","tcode":"int x, s = 0;\ncin >> x;\nwhile (x != -1) {\n    s += x;\n    cin >> x;\n}\ncout \u003c\u003c s;","tnote":"مثال توضيحي للفكرة"},{"type":"fill","q":"أكمل: اقرأ لحد 0","code":"int x;\ncin >> x;\nwhile (x != ___) {\n    cout \u003c\u003c x \u003c\u003c \" \";\n    cin >> x;\n}","ans":["0"],"why":"","input":"5 3 0","ref":"int x;\ncin >> x;\nwhile (x != 0) {\n    cout \u003c\u003c x \u003c\u003c \" \";\n    cin >> x;\n}","refOut":"5 3 "},{"type":"write","q":"اقرأ أرقام لحد -1 واطبع أكبرها (على الأقل رقم واحد قبل -1).","ref":"#include \u003ciostream>\nusing namespace std;\nint main(){\n    int x, mx; cin >> x; mx = x;\n    while (x != -1) { if (x > mx) mx = x; cin >> x; }\n    cout \u003c\u003c mx;\n    return 0;\n}","why":"","tests":[{"in":"3 9 2 -1","out":"9"},{"in":"5 -1","out":"5"},{"in":"1 2 3 -1","out":"3"}]},{"type":"write","q":"اقرأ n ثم n أرقام واطبع متوسطها بأرقام عشرية (setprecision 2 مع fixed).","ref":"#include \u003ciostream>\n#include \u003ciomanip>\nusing namespace std;\nint main(){\n    int n; cin >> n; double s = 0;\n    for (int i = 0; i \u003c n; i++) { int x; cin >> x; s += x; }\n    cout \u003c\u003c fixed \u003c\u003c setprecision(2) \u003c\u003c s / n;\n    return 0;\n}","why":"","tests":[{"in":"3 1 2 4","out":"2.33"},{"in":"2 5 5","out":"5.00"},{"in":"1 7","out":"7.00"}]}]},{"id":"4.14","unit":"4","section":"تطبيقات الحلقات والرياضيات","title":"المجموع، Factorial، زوجي/فردي","goal":"**الهدف:** تحل مسائل الجمع والضرب والزوجي/فردي بثقة.","learn":[{"h":"زوجي/فردي","t":"`n % 2 == 0` زوجي، غير هيك فردي. (للسالب `n % 2 != 0` أضمن من `== 1`)."},{"h":"Factorial","code":"int n = 5;\nlong long f = 1;\nfor (int i = 2; i \u003c= n; i++) f *= i;\ncout \u003c\u003c f;","dry":true,"tip":"استعمل long long لأن 13! بيعدي حدود int.","out":"120"},{"h":"مجموع الزوجي والفردي","code":"int se = 0, so = 0;\nfor (int i = 1; i \u003c= 10; i++) {\n    if (i % 2 == 0) se += i; else so += i;\n}\ncout \u003c\u003c se \u003c\u003c \" \" \u003c\u003c so;","dry":true,"out":"30 25"}],"qs":[{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"long long f = 1;\nfor (int i = 1; i \u003c= 6; i++) f *= i;\ncout \u003c\u003c f;","input":"","why":"720.","out":"720"},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int s = 0;\nfor (int i = 1; i \u003c= 20; i++) if (i % 5 == 0) s += i;\ncout \u003c\u003c s;","input":"","why":"5+10+15+20=50.","out":"50"},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int f = 1;\nfor (int i = 1; i \u003c= 13; i++) f *= i;\ncout \u003c\u003c f;","input":"","why":"13! = 6227020800 بيعدي int فبصير overflow: 1932053504.","out":"1932053504"},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"cout \u003c\u003c (7 % 2 == 0) \u003c\u003c (8 % 2 == 0);","input":"","why":"false=0, true=1: 01.","out":"01"},{"type":"mcq","q":"5! تساوي؟","opts":["25","60","120","720"],"a":2,"why":"","tcode":"int n = 5;\nlong long f = 1;\nfor (int i = 2; i \u003c= n; i++) f *= i;\ncout \u003c\u003c f;","tnote":"مثال توضيحي للفكرة"},{"type":"mcq","q":"ليش نستعمل long long بالـ factorial؟","opts":["أسرع","int ما بتتحمل الأرقام الكبيرة (13! وفوق)","للأرقام العشرية","مطلوب دائما"],"a":1,"why":"","tcode":"int n = 5;\nlong long f = 1;\nfor (int i = 2; i \u003c= n; i++) f *= i;\ncout \u003c\u003c f;","tnote":"مثال توضيحي للفكرة"},{"type":"fill","q":"اجمع الأعداد الفردية 1..9","code":"int s = 0;\nfor (int i = 1; i \u003c= 9; ___) s += i;\ncout \u003c\u003c s;","ans":["i+=2","i += 2","i=i+2"],"why":"25.","input":"","ref":"int s = 0;\nfor (int i = 1; i \u003c= 9; i+=2) s += i;\ncout \u003c\u003c s;","refOut":"25"},{"type":"bug","q":"المفروض 4! = 24","code":"int f = 1;\nfor (int i = 1; i \u003c 4; i++) f *= i;\ncout \u003c\u003c f;","opts":["الشرط لازم i \u003c= 4","f لازم 0","i لازم 0","ما في خطأ"],"a":0,"why":"الناتج 6.","input":"","note":"","engNote":"runs"},{"type":"write","q":"اقرأ n واطبع n! (استعمل long long).","ref":"#include \u003ciostream>\nusing namespace std;\nint main(){\n    int n; cin >> n; long long f = 1;\n    for (int i = 2; i \u003c= n; i++) f *= i;\n    cout \u003c\u003c f;\n    return 0;\n}","why":"0! = 1.","tests":[{"in":"5","out":"120"},{"in":"0","out":"1"},{"in":"1","out":"1"},{"in":"15","out":"1307674368000"},{"in":"20","out":"2432902008176640000"}]},{"type":"write","q":"اقرأ n واطبع even إذا زوجي وإلا odd.","ref":"#include \u003ciostream>\nusing namespace std;\nint main(){\n    int n; cin >> n;\n    if (n % 2 == 0) cout \u003c\u003c \"even\"; else cout \u003c\u003c \"odd\";\n    return 0;\n}","why":"","tests":[{"in":"4","out":"even"},{"in":"7","out":"odd"},{"in":"0","out":"even"},{"in":"-3","out":"odd"}]},{"type":"write","q":"اقرأ n واطبع مجموع الأعداد الزوجية من 1 إلى n.","ref":"#include \u003ciostream>\nusing namespace std;\nint main(){\n    int n, s = 0; cin >> n;\n    for (int i = 2; i \u003c= n; i += 2) s += i;\n    cout \u003c\u003c s;\n    return 0;\n}","why":"","tests":[{"in":"10","out":"30"},{"in":"1","out":"0"},{"in":"7","out":"12"}]}]},{"id":"4.15","unit":"4","title":"الأعداد الأولية (Prime)","goal":"**الهدف:** تفحص prime بكفاءة (حتى √n).","learn":[{"h":"الفكرة","t":"عدد أولي: أكبر من 1 وما بينقسم إلا على 1 ونفسه. بنجرب القواسم من 2 لحد √n. لو وجدنا قاسم → مش أولي."},{"h":"فحص prime","code":"int n = 29;\nbool isPrime = n > 1;\nfor (int i = 2; i * i \u003c= n; i++) {\n    if (n % i == 0) { isPrime = false; break; }\n}\ncout \u003c\u003c (isPrime ? \"prime\" : \"not prime\");","dry":true,"tip":"i*i \u003c= n أسرع بكثير من i \u003c n (Complexity: O(√n)).","warn":"لا تنسى: 0 و 1 مش أوليين! لازم n > 1.","out":"prime"}],"qs":[{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int n = 12;\nbool p = true;\nfor (int i = 2; i \u003c n; i++) if (n % i == 0) { p = false; break; }\ncout \u003c\u003c p;","input":"","why":"12 % 2 == 0: p=false: 0.","out":"0"},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int n = 17, c = 0;\nfor (int i = 1; i \u003c= n; i++) if (n % i == 0) c++;\ncout \u003c\u003c c;","input":"","why":"17 قواسمه 1 و 17: 2.","out":"2"},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int c = 0;\nfor (int n = 2; n \u003c= 20; n++) {\n    bool p = true;\n    for (int i = 2; i * i \u003c= n; i++) if (n % i == 0) { p = false; break; }\n    if (p) c++;\n}\ncout \u003c\u003c c;","input":"","why":"2,3,5,7,11,13,17,19 = 8.","out":"8"},{"type":"mcq","q":"ليش بنوقف عند √n؟","opts":["لأن القواسم بتجي بأزواج وأحدهما ≤ √n","لأنه أسهل","لأن C++ تفرض","مش ضروري"],"a":0,"why":"","tcode":"int n = 29;\nbool isPrime = n > 1;\nfor (int i = 2; i * i \u003c= n; i++) {\n    if (n % i == 0) { isPrime = false; break; }\n}\ncout \u003c\u003c (isPrime ? \"prime\" : \"not prime\");","tnote":"مثال توضيحي للفكرة"},{"type":"mcq","q":"هل 1 عدد أولي؟","opts":["نعم","لا","حسب الحالة","فقط بالـ C++"],"a":1,"why":"","tcode":"int n = 29;\nbool isPrime = n > 1;\nfor (int i = 2; i * i \u003c= n; i++) {\n    if (n % i == 0) { isPrime = false; break; }\n}\ncout \u003c\u003c (isPrime ? \"prime\" : \"not prime\");","tnote":"مثال توضيحي للفكرة"},{"type":"bug","q":"فحص prime للـ n=1 بيعطي prime. لماذا؟","code":"int n = 1;\nbool p = true;\nfor (int i = 2; i * i \u003c= n; i++) if (n % i == 0) p = false;\ncout \u003c\u003c (p ? \"prime\" : \"no\");","opts":["ما تحققنا من n > 1","i لازم 1","الشرط غلط","cout غلط"],"a":0,"why":"الحلقة ما تنفذ فبضل p=true.","input":"","note":"","engNote":"runs"},{"type":"fill","q":"أكمل الشرط الأمثل","code":"bool p = true;\nint n = 49;\nfor (int i = 2; ___; i++) if (n % i == 0) { p = false; break; }\ncout \u003c\u003c p;","ans":["i*i\u003c=n","i * i \u003c= n","i*i \u003c= n"],"why":"49 = 7×7: 0.","input":"","ref":"bool p = true;\nint n = 49;\nfor (int i = 2; i*i\u003c=n; i++) if (n % i == 0) { p = false; break; }\ncout \u003c\u003c p;","refOut":"0"},{"type":"write","q":"اقرأ n واطبع prime أو not prime.","ref":"#include \u003ciostream>\nusing namespace std;\nint main(){\n    int n; cin >> n; bool p = n > 1;\n    for (int i = 2; i * i \u003c= n; i++) if (n % i == 0) { p = false; break; }\n    cout \u003c\u003c (p ? \"prime\" : \"not prime\");\n    return 0;\n}","why":"","tests":[{"in":"29","out":"prime"},{"in":"1","out":"not prime"},{"in":"2","out":"prime"},{"in":"15","out":"not prime"},{"in":"97","out":"prime"},{"in":"0","out":"not prime"}]},{"type":"write","q":"اقرأ n واطبع كل الأعداد الأولية من 2 إلى n.","ref":"#include \u003ciostream>\nusing namespace std;\nint main(){\n    int n; cin >> n;\n    for (int k = 2; k \u003c= n; k++) { bool p = true; for (int i = 2; i * i \u003c= k; i++) if (k % i == 0) { p = false; break; } if (p) cout \u003c\u003c k \u003c\u003c \" \"; }\n    return 0;\n}","why":"","tests":[{"in":"20","out":"2 3 5 7 11 13 17 19 "},{"in":"2","out":"2 "},{"in":"30","out":"2 3 5 7 11 13 17 19 23 29 "}]}]},{"id":"4.16","unit":"4","title":"الأكبر والأصغر (Max / Min)","goal":"**الهدف:** تحافظ على max/min أثناء القراءة.","learn":[{"h":"الفكرة","t":"نبدأ من **أول عنصر** (مش 0 ولا رقم عشوائي!)، وكل مرة نقارن ونحدّث."},{"h":"مثال","code":"int n = 4, x, mx, mn;\ncin >> x; mx = x; mn = x;\nfor (int i = 1; i \u003c n; i++) {\n    cin >> x;\n    if (x > mx) mx = x;\n    if (x \u003c mn) mn = x;\n}\ncout \u003c\u003c mx \u003c\u003c \" \" \u003c\u003c mn;","input":"5 -2 9 3","dry":true,"warn":"لو بدأت mx = 0 والأرقام كلها سالبة، النتيجة 0 غلط!","out":"9 -2"}],"qs":[{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int mx = 0;\nint a[3] = {-5, -2, -9};\nfor (int i = 0; i \u003c 3; i++) if (a[i] > mx) mx = a[i];\ncout \u003c\u003c mx;","input":"","why":"mx = 0 بدأ والكل سالب فبضل 0: خطأ منطقي مشهور.","out":"0"},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int x, mx;\ncin >> x; mx = x;\nfor (int i = 0; i \u003c 3; i++) { cin >> x; if (x > mx) mx = x; }\ncout \u003c\u003c mx;","input":"4 8 3 6","why":"8.","out":"8"},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int x, mn = 100;\nfor (int i = 0; i \u003c 4; i++) { cin >> x; if (x \u003c mn) mn = x; }\ncout \u003c\u003c mn;","input":"7 3 9 5","why":"3.","out":"3"},{"type":"mcq","q":"أفضل قيمة ابتدائية للـ max؟","opts":["0","أول عنصر","1","-1"],"a":1,"why":"","tcode":"int n = 4, x, mx, mn;\ncin >> x; mx = x; mn = x;\nfor (int i = 1; i \u003c n; i++) {\n    cin >> x;\n    if (x > mx) mx = x;\n    if (x \u003c mn) mn = x;\n}\ncout \u003c\u003c mx \u003c\u003c \" \" \u003c\u003c mn;","tnote":"مثال توضيحي للفكرة"},{"type":"mcq","q":"بنفس الحلقة ممكن نحسب max و min؟","opts":["لا","نعم","فقط بـ for","فقط بـ while"],"a":1,"why":"","tcode":"int n = 4, x, mx, mn;\ncin >> x; mx = x; mn = x;\nfor (int i = 1; i \u003c n; i++) {\n    cin >> x;\n    if (x > mx) mx = x;\n    if (x \u003c mn) mn = x;\n}\ncout \u003c\u003c mx \u003c\u003c \" \" \u003c\u003c mn;","tnote":"مثال توضيحي للفكرة"},{"type":"fill","q":"أكمل التحديث","code":"int x, mx;\ncin >> x; mx = x;\nfor (int i = 0; i \u003c 3; i++) { cin >> x; if (x ___ mx) mx = x; }\ncout \u003c\u003c mx;","ans":[">"],"why":"","input":"1 5 2 9","ref":"int x, mx;\ncin >> x; mx = x;\nfor (int i = 0; i \u003c 3; i++) { cin >> x; if (x > mx) mx = x; }\ncout \u003c\u003c mx;","refOut":"9"},{"type":"bug","q":"الكود يعطي min خطأ لو كل الأرقام أكبر من 100","code":"int x, mn = 100;\nfor (int i = 0; i \u003c 3; i++) { cin >> x; if (x \u003c mn) mn = x; }\ncout \u003c\u003c mn;","opts":["mn لازم يبدأ بأول عنصر","الحلقة غلط","cin غلط","ما في مشكلة"],"a":0,"why":"","input":"200 300 150","note":"","engNote":"runs"},{"type":"write","q":"اقرأ n ثم n أرقام واطبع الأكبر والأصغر (مفصولين بمسافة).","ref":"#include \u003ciostream>\nusing namespace std;\nint main(){\n    int n, x, mx, mn; cin >> n; cin >> x; mx = mn = x;\n    for (int i = 1; i \u003c n; i++) { cin >> x; if (x > mx) mx = x; if (x \u003c mn) mn = x; }\n    cout \u003c\u003c mx \u003c\u003c \" \" \u003c\u003c mn;\n    return 0;\n}","why":"","tests":[{"in":"4 5 -2 9 3","out":"9 -2"},{"in":"1 7","out":"7 7"},{"in":"3 -5 -2 -9","out":"-2 -9"}]}]},{"id":"4.17","unit":"4","title":"عمليات الأرقام: عكس، مجموع، عدّ، Palindrome","goal":"**الهدف:** تتقن `% 10` و `/ 10` لاستخراج الخانات.","learn":[{"h":"الأداتين","t":"`n % 10` = آخر خانة. `n / 10` = شيل آخر خانة. نكرر طول ما n > 0."},{"h":"عكس رقم","code":"int n = 123, rev = 0;\nwhile (n > 0) {\n    int d = n % 10;\n    rev = rev * 10 + d;\n    n /= 10;\n}\ncout \u003c\u003c rev;","dry":true,"tip":"rev*10 بيزحّح الخانات لليسار ونضيف d.","out":"321"},{"h":"Palindrome (عدد)","code":"int n = 121, orig = n, rev = 0;\nwhile (n > 0) { rev = rev * 10 + n % 10; n /= 10; }\ncout \u003c\u003c (rev == orig ? \"yes\" : \"no\");","dry":true,"out":"yes"}],"qs":[{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int n = 4052, s = 0;\nwhile (n > 0) { s += n % 10; n /= 10; }\ncout \u003c\u003c s;","input":"","why":"4+0+5+2 = 11.","out":"11"},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int n = 907, r = 0;\nwhile (n > 0) { r = r * 10 + n % 10; n /= 10; }\ncout \u003c\u003c r;","input":"","why":"709.","out":"709"},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int n = 1200, r = 0;\nwhile (n > 0) { r = r * 10 + n % 10; n /= 10; }\ncout \u003c\u003c r;","input":"","why":"الأصفار اللي بالآخر بتضيع: 21.","out":"21"},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int n = 12321, o = n, r = 0;\nwhile (n > 0) { r = r * 10 + n % 10; n /= 10; }\ncout \u003c\u003c (r == o);","input":"","why":"palindrome: 1.","out":"1"},{"type":"mcq","q":"كيف نعد خانات n > 0؟","opts":["n % 10","نقسم على 10 ونزيد counter لحد n=0","n * 10","sqrt(n)"],"a":1,"why":"","tcode":"int n = 123, rev = 0;\nwhile (n > 0) {\n    int d = n % 10;\n    rev = rev * 10 + d;\n    n /= 10;\n}\ncout \u003c\u003c rev;","tnote":"مثال توضيحي للفكرة"},{"type":"mcq","q":"شو بيعطي 5 % 10؟","opts":["0","5","0.5","10"],"a":1,"why":"","tcode":"int n = 123, rev = 0;\nwhile (n > 0) {\n    int d = n % 10;\n    rev = rev * 10 + d;\n    n /= 10;\n}\ncout \u003c\u003c rev;","tnote":"مثال توضيحي للفكرة"},{"type":"fill","q":"أكمل: احذف آخر خانة","code":"int n = 345;\nwhile (n > 0) {\n    cout \u003c\u003c n \u003c\u003c \" \";\n    n ___;\n}","ans":["/=10","/= 10","=n/10","= n / 10"],"why":"345 34 3.","input":"","ref":"int n = 345;\nwhile (n > 0) {\n    cout \u003c\u003c n \u003c\u003c \" \";\n    n /=10;\n}","refOut":"345 34 3 "},{"type":"bug","q":"عكس الرقم بيطلع غلط","code":"int n = 123, rev = 0;\nwhile (n > 0) {\n    rev = rev + n % 10;\n    n /= 10;\n}\ncout \u003c\u003c rev;","opts":["لازم rev = rev * 10 + n % 10","n لازم تتغير","الشرط غلط","ما في خطأ"],"a":0,"why":"هذا مجموع الخانات 6.","input":"","note":"","engNote":"runs"},{"type":"write","q":"اقرأ n واطبع عكسه.","ref":"#include \u003ciostream>\nusing namespace std;\nint main(){\n    int n; cin >> n; int r = 0;\n    while (n > 0) { r = r * 10 + n % 10; n /= 10; }\n    cout \u003c\u003c r;\n    return 0;\n}","why":"","tests":[{"in":"123","out":"321"},{"in":"5","out":"5"},{"in":"907","out":"709"},{"in":"12000","out":"21"}]},{"type":"write","q":"اقرأ n واطبع مجموع خاناته.","ref":"#include \u003ciostream>\nusing namespace std;\nint main(){\n    int n; cin >> n; int s = 0;\n    while (n > 0) { s += n % 10; n /= 10; }\n    cout \u003c\u003c s;\n    return 0;\n}","why":"","tests":[{"in":"4052","out":"11"},{"in":"7","out":"7"},{"in":"999","out":"27"}]},{"type":"write","q":"اقرأ n واطبع yes إذا palindrome وإلا no.","ref":"#include \u003ciostream>\nusing namespace std;\nint main(){\n    int n; cin >> n; int o = n, r = 0;\n    while (n > 0) { r = r * 10 + n % 10; n /= 10; }\n    cout \u003c\u003c (r == o ? \"yes\" : \"no\");\n    return 0;\n}","why":"","tests":[{"in":"121","out":"yes"},{"in":"123","out":"no"},{"in":"7","out":"yes"},{"in":"1221","out":"yes"},{"in":"10","out":"no"}]}]},{"id":"4.18","unit":"4","title":"جدول الضرب و Fibonacci","goal":"**الهدف:** نمط الجدول ومتتالية فيبوناتشي.","learn":[{"h":"جدول الضرب","code":"int n = 3;\nfor (int i = 1; i \u003c= 5; i++) {\n    cout \u003c\u003c n \u003c\u003c \" x \" \u003c\u003c i \u003c\u003c \" = \" \u003c\u003c n * i \u003c\u003c endl;\n}","dry":true,"out":"3 x 1 = 3\n3 x 2 = 6\n3 x 3 = 9\n3 x 4 = 12\n3 x 5 = 15\n"},{"h":"Fibonacci","t":"كل حد = مجموع اللي قبله: 0 1 1 2 3 5 8 … نحتاج متغيرين ونحدّثهم."},{"h":"Fibonacci","code":"int a = 0, b = 1;\nfor (int i = 0; i \u003c 6; i++) {\n    cout \u003c\u003c a \u003c\u003c \" \";\n    int next = a + b;\n    a = b;\n    b = next;\n}","dry":true,"out":"0 1 1 2 3 5 "}],"qs":[{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"for (int i = 1; i \u003c= 3; i++) cout \u003c\u003c 4 * i \u003c\u003c \" \";","input":"","why":"4 8 12.","out":"4 8 12 "},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int a = 0, b = 1;\nfor (int i = 0; i \u003c 7; i++) {\n    cout \u003c\u003c a \u003c\u003c \" \";\n    int t = a + b; a = b; b = t;\n}","input":"","why":"0 1 1 2 3 5 8.","out":"0 1 1 2 3 5 8 "},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int a = 1, b = 1;\nfor (int i = 0; i \u003c 5; i++) { int t = a + b; a = b; b = t; }\ncout \u003c\u003c a;","input":"","why":"(1,1)->(1,2)->(2,3)->(3,5)->(5,8)->(8,13): 8.","out":"8"},{"type":"mcq","q":"الحد الثامن بـ Fibonacci (0 1 1 2 3 5 8 13)؟","opts":["8","13","21","5"],"a":1,"why":"","tcode":"int n = 3;\nfor (int i = 1; i \u003c= 5; i++) {\n    cout \u003c\u003c n \u003c\u003c \" x \" \u003c\u003c i \u003c\u003c \" = \" \u003c\u003c n * i \u003c\u003c endl;\n}","tnote":"مثال توضيحي للفكرة"},{"type":"mcq","q":"ليش نستعمل متغير مؤقت t؟","opts":["للسرعة","حتى ما نضيّع قيمة a قبل استعمالها","إجباري","ما في سبب"],"a":1,"why":"","tcode":"int n = 3;\nfor (int i = 1; i \u003c= 5; i++) {\n    cout \u003c\u003c n \u003c\u003c \" x \" \u003c\u003c i \u003c\u003c \" = \" \u003c\u003c n * i \u003c\u003c endl;\n}","tnote":"مثال توضيحي للفكرة"},{"type":"fill","q":"أكمل: جدول 5","code":"for (int i = 1; i \u003c= 3; i++) cout \u003c\u003c ___ \u003c\u003c \" \";","ans":["5*i","5 * i","i*5","i * 5"],"why":"5 10 15.","input":"","ref":"for (int i = 1; i \u003c= 3; i++) cout \u003c\u003c 5*i \u003c\u003c \" \";","refOut":"5 10 15 "},{"type":"bug","q":"Fibonacci غلط: بيطبع 0 1 1 1 1","code":"int a = 0, b = 1;\nfor (int i = 0; i \u003c 5; i++) {\n    cout \u003c\u003c a \u003c\u003c \" \";\n    a = b;\n    b = a + b;\n}","opts":["لازم نحفظ a+b قبل ما نغيّر a","الحلقة غلط","a لازم 1","cout غلط"],"a":0,"why":"b = a + b بعد a=b بيصير b+b.","input":"","note":"","engNote":"runs"},{"type":"write","q":"اقرأ n واطبع أول n حد من Fibonacci.","ref":"#include \u003ciostream>\nusing namespace std;\nint main(){\n    int n; cin >> n; int a = 0, b = 1;\n    for (int i = 0; i \u003c n; i++) { cout \u003c\u003c a \u003c\u003c \" \"; int t = a + b; a = b; b = t; }\n    return 0;\n}","why":"","tests":[{"in":"7","out":"0 1 1 2 3 5 8 "},{"in":"1","out":"0 "},{"in":"10","out":"0 1 1 2 3 5 8 13 21 34 "}]},{"type":"write","q":"اقرأ n واطبع جدول ضرب n من 1 إلى 10 (n x i = r كل سطر).","ref":"#include \u003ciostream>\nusing namespace std;\nint main(){\n    int n; cin >> n;\n    for (int i = 1; i \u003c= 10; i++) cout \u003c\u003c n \u003c\u003c \" x \" \u003c\u003c i \u003c\u003c \" = \" \u003c\u003c n * i \u003c\u003c endl;\n    return 0;\n}","why":"","tests":[{"in":"3","out":"3 x 1 = 3\n3 x 2 = 6\n3 x 3 = 9\n3 x 4 = 12\n3 x 5 = 15\n3 x 6 = 18\n3 x 7 = 21\n3 x 8 = 24\n3 x 9 = 27\n3 x 10 = 30\n"},{"in":"12","out":"12 x 1 = 12\n12 x 2 = 24\n12 x 3 = 36\n12 x 4 = 48\n12 x 5 = 60\n12 x 6 = 72\n12 x 7 = 84\n12 x 8 = 96\n12 x 9 = 108\n12 x 10 = 120\n"}]}]},{"id":"4.19","unit":"4","title":"القواسم، المضاعفات، GCD و LCM","goal":"**الهدف:** تحسب GCD بطريقة إقليدس و LCM.","learn":[{"h":"القواسم","t":"`i` قاسم لـ n لو `n % i == 0`."},{"h":"كل قواسم n","code":"int n = 12;\nfor (int i = 1; i \u003c= n; i++) if (n % i == 0) cout \u003c\u003c i \u003c\u003c \" \";","dry":true,"out":"1 2 3 4 6 12 "},{"h":"GCD (إقليدس)","t":"كرر: (a, b) ← (b, a % b) لحد b = 0. الجواب a. **LCM = a × b / GCD**."},{"h":"GCD","code":"int a = 48, b = 18;\nwhile (b != 0) {\n    int r = a % b;\n    a = b;\n    b = r;\n}\ncout \u003c\u003c a;","dry":true,"out":"6"}],"qs":[{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int n = 18;\nfor (int i = 1; i \u003c= n; i++) if (n % i == 0) cout \u003c\u003c i \u003c\u003c \" \";","input":"","why":"1 2 3 6 9 18.","out":"1 2 3 6 9 18 "},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int a = 48, b = 18;\nwhile (b != 0) { int r = a % b; a = b; b = r; }\ncout \u003c\u003c a;","input":"","why":"48,18->18,12->12,6->6,0: 6.","out":"6"},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int a = 12, b = 8, x = a, y = b;\nwhile (y) { int r = x % y; x = y; y = r; }\ncout \u003c\u003c a * b / x;","input":"","why":"GCD=4، LCM=96/4=24.","out":"24"},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int c = 0;\nfor (int i = 1; i \u003c= 30; i++) if (i % 4 == 0 || i % 6 == 0) c++;\ncout \u003c\u003c c;","input":"","why":"مضاعفات 4: 7، مضاعفات 6: 5، مشتركة (12،24): 2. 7+5-2=10.","out":"10"},{"type":"mcq","q":"GCD(17, 5)؟","opts":["1","5","17","85"],"a":0,"why":"","tcode":"int n = 12;\nfor (int i = 1; i \u003c= n; i++) if (n % i == 0) cout \u003c\u003c i \u003c\u003c \" \";","tnote":"مثال توضيحي للفكرة"},{"type":"mcq","q":"LCM(a,b) =؟","opts":["a+b","a*b/GCD(a,b)","GCD*a","a%b"],"a":1,"why":"","tcode":"int n = 12;\nfor (int i = 1; i \u003c= n; i++) if (n % i == 0) cout \u003c\u003c i \u003c\u003c \" \";","tnote":"مثال توضيحي للفكرة"},{"type":"fill","q":"أكمل خطوة إقليدس","code":"int a = 20, b = 8;\nwhile (b != 0) {\n    int r = ___;\n    a = b;\n    b = r;\n}\ncout \u003c\u003c a;","ans":["a%b","a % b"],"why":"4.","input":"","ref":"int a = 20, b = 8;\nwhile (b != 0) {\n    int r = a%b;\n    a = b;\n    b = r;\n}\ncout \u003c\u003c a;","refOut":"4"},{"type":"bug","q":"GCD بيعطي نتيجة غلط ويتوقف: ما المشكلة؟","code":"int a = 48, b = 18;\nwhile (b != 0) {\n    a = b;\n    b = a % b;\n}\ncout \u003c\u003c a;","opts":["لازم نحفظ a % b بمتغير قبل ما نغيّر a","الشرط غلط","cout غلط","ما في خطأ"],"a":0,"why":"بعد a=b صار b=b%b=0.","input":"","note":"","engNote":"runs"},{"type":"write","q":"اقرأ a و b واطبع GCD.","ref":"#include \u003ciostream>\nusing namespace std;\nint main(){\n    int a, b; cin >> a >> b;\n    while (b != 0) { int r = a % b; a = b; b = r; }\n    cout \u003c\u003c a;\n    return 0;\n}","why":"","tests":[{"in":"48 18","out":"6"},{"in":"17 5","out":"1"},{"in":"10 10","out":"10"},{"in":"7 0","out":"7"}]},{"type":"write","q":"اقرأ a و b واطبع LCM (استعمل long long).","ref":"#include \u003ciostream>\nusing namespace std;\nint main(){\n    long long a, b; cin >> a >> b; long long x = a, y = b;\n    while (y) { long long r = x % y; x = y; y = r; }\n    cout \u003c\u003c a / x * b;\n    return 0;\n}","why":"","tests":[{"in":"12 8","out":"24"},{"in":"5 7","out":"35"},{"in":"6 6","out":"6"}]},{"type":"write","q":"اقرأ n واطبع عدد قواسمه.","ref":"#include \u003ciostream>\nusing namespace std;\nint main(){\n    int n, c = 0; cin >> n;\n    for (int i = 1; i \u003c= n; i++) if (n % i == 0) c++;\n    cout \u003c\u003c c;\n    return 0;\n}","why":"","tests":[{"in":"12","out":"6"},{"in":"17","out":"2"},{"in":"1","out":"1"},{"in":"36","out":"9"}]}]},{"id":"4.20","unit":"4","title":"مسائل العدّ والتجميع (Counting & Aggregation)","goal":"**الهدف:** تدمج counters و accumulators بنفس الحلقة.","learn":[{"h":"النمط","t":"اقرأ → اسأل (if) → حدّث counter أو accumulator. بآخر الحلقة احسب النتيجة (متوسط = sum / count)."},{"h":"مثال: موجب، سالب، مجموع","code":"int p = 0, ng = 0, s = 0, x;\nfor (int i = 0; i \u003c 5; i++) {\n    cin >> x;\n    s += x;\n    if (x > 0) p++; else if (x \u003c 0) ng++;\n}\ncout \u003c\u003c p \u003c\u003c \" \" \u003c\u003c ng \u003c\u003c \" \" \u003c\u003c s;","input":"3 -1 0 5 -7","dry":true,"warn":"المتوسط: s / n بين int و int يعطي int! استعمل (double)s / n.","out":"2 2 0"}],"qs":[{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int p = 0, n = 0, x;\nfor (int i = 0; i \u003c 5; i++) {\n    cin >> x;\n    if (x > 0) p++; else if (x \u003c 0) n++;\n}\ncout \u003c\u003c p \u003c\u003c \" \" \u003c\u003c n;","input":"3 -1 0 5 -7","why":"موجبة: 3,5=2. سالبة: -1,-7=2.","out":"2 2"},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int s = 7, n = 2;\ncout \u003c\u003c s / n \u003c\u003c \" \" \u003c\u003c (double)s / n;","input":"","why":"3 3.5","out":"3 3.5"},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int x, s = 0, c = 0;\nfor (int i = 0; i \u003c 4; i++) { cin >> x; if (x % 2 == 1) { s += x; c++; } }\ncout \u003c\u003c s \u003c\u003c \" \" \u003c\u003c c;","input":"1 2 3 4","why":"1+3=4, 2 فردي: 4 2.","out":"4 2"},{"type":"mcq","q":"لحساب المتوسط بشكل صح؟","opts":["s / n","(double)s / n","s % n","n / s"],"a":1,"why":"","tcode":"int p = 0, ng = 0, s = 0, x;\nfor (int i = 0; i \u003c 5; i++) {\n    cin >> x;\n    s += x;\n    if (x > 0) p++; else if (x \u003c 0) ng++;\n}\ncout \u003c\u003c p \u003c\u003c \" \" \u003c\u003c ng \u003c\u003c \" \" \u003c\u003c s;","tnote":"مثال توضيحي للفكرة"},{"type":"mcq","q":"لو n = 0 والمتوسط s/n؟","opts":["0","Runtime error (قسمة على صفر)","1","يطبع s"],"a":1,"why":"","tcode":"int p = 0, ng = 0, s = 0, x;\nfor (int i = 0; i \u003c 5; i++) {\n    cin >> x;\n    s += x;\n    if (x > 0) p++; else if (x \u003c 0) ng++;\n}\ncout \u003c\u003c p \u003c\u003c \" \" \u003c\u003c ng \u003c\u003c \" \" \u003c\u003c s;","tnote":"مثال توضيحي للفكرة"},{"type":"fill","q":"أكمل: عدّ الأرقام الأكبر من 10","code":"int x, c = 0;\nfor (int i = 0; i \u003c 3; i++) { cin >> x; if (x ___ 10) c++; }\ncout \u003c\u003c c;","ans":[">"],"why":"","input":"5 20 11","ref":"int x, c = 0;\nfor (int i = 0; i \u003c 3; i++) { cin >> x; if (x > 10) c++; }\ncout \u003c\u003c c;","refOut":"2"},{"type":"bug","q":"المتوسط بيطلع 2 بدل 2.5","code":"int s = 5, n = 2;\ndouble avg = s / n;\ncout \u003c\u003c avg;","opts":["القسمة صحيحة: لازم (double)s / n","double غلط","n غلط","cout غلط"],"a":0,"why":"integer division قبل التخزين.","input":"","note":"","engNote":"runs"},{"type":"write","q":"اقرأ n ثم n أرقام واطبع عدد الموجب ثم السالب ثم الأصفار (بمسافات).","ref":"#include \u003ciostream>\nusing namespace std;\nint main(){\n    int n, x, p = 0, q = 0, z = 0; cin >> n;\n    for (int i = 0; i \u003c n; i++) { cin >> x; if (x > 0) p++; else if (x \u003c 0) q++; else z++; }\n    cout \u003c\u003c p \u003c\u003c \" \" \u003c\u003c q \u003c\u003c \" \" \u003c\u003c z;\n    return 0;\n}","why":"","tests":[{"in":"5 3 -1 0 5 -7","out":"2 2 1"},{"in":"2 0 0","out":"0 0 2"},{"in":"1 -4","out":"0 1 0"}]},{"type":"write","q":"اقرأ n ثم n أرقام واطبع كم رقم بينقسم على 3.","ref":"#include \u003ciostream>\nusing namespace std;\nint main(){\n    int n, x, c = 0; cin >> n;\n    for (int i = 0; i \u003c n; i++) { cin >> x; if (x % 3 == 0) c++; }\n    cout \u003c\u003c c;\n    return 0;\n}","why":"","tests":[{"in":"4 3 4 9 10","out":"2"},{"in":"1 2","out":"0"},{"in":"3 0 6 7","out":"2"}]}]},{"id":"4.21","unit":"4","section":"إضافات مهمة","title":"Scope و Overflow و Complexity (إضافي)","extra":true,"goal":"**الهدف:** نقاط بتنساها الكتب لكن المقابلات بتسألها.","learn":[{"h":"Scope","t":"المتغير المعرّف داخل for (`for(int i…)`) بيموت بعد الحلقة."},{"h":"مثال","code":"int x = 10;\nfor (int i = 0; i \u003c 2; i++) {\n    int x = i;\n    cout \u003c\u003c x;\n}\ncout \u003c\u003c x;","dry":true,"tip":"x الداخلية بتخبي الخارجية داخل الحلقة فقط.","out":"0110"},{"h":"Overflow","t":"int أقصاه حوالي 2.1 مليار. الجمع/الضرب بالحلقات بيعدّيه بسهولة. استعمل long long."},{"h":"Complexity (بالمقابلات)","t":"حلقة وحدة على n = O(n). nested على n = O(n²). حلقة بتضاعف العداد (i *= 2) = O(log n). فحص prime بـ √n = O(√n)."}],"qs":[{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int x = 10;\nfor (int i = 0; i \u003c 2; i++) {\n    int x = i;\n    cout \u003c\u003c x;\n}\ncout \u003c\u003c x;","input":"","why":"داخل الحلقة x جديدة: 0 و 1. بعد الحلقة x الأصلية: 10. الناتج 0110.","out":"0110"},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int c = 0;\nfor (int i = 1; i \u003c 100; i *= 2) c++;\ncout \u003c\u003c c;","input":"","why":"1,2,4,8,16,32,64: 7.","out":"7"},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int x = 2147483647;\nx++;\ncout \u003c\u003c x;","input":"","why":"overflow يلف: -2147483648.","out":"-2147483648"},{"type":"mcq","q":"تعقيد حلقتين متداخلتين كل وحدة n؟","opts":["O(n)","O(n²)","O(log n)","O(1)"],"a":1,"why":"","tcode":"int x = 10;\nfor (int i = 0; i \u003c 2; i++) {\n    int x = i;\n    cout \u003c\u003c x;\n}\ncout \u003c\u003c x;","tnote":"مثال توضيحي للفكرة"},{"type":"mcq","q":"تعقيد for(i=1;i\u003cn;i*=2)؟","opts":["O(n)","O(n²)","O(log n)","O(√n)"],"a":2,"why":"","tcode":"int x = 10;\nfor (int i = 0; i \u003c 2; i++) {\n    int x = i;\n    cout \u003c\u003c x;\n}\ncout \u003c\u003c x;","tnote":"مثال توضيحي للفكرة"},{"type":"mcq","q":"أي كود بيعمل compile error؟","opts":["for(int i=0;i\u003c3;i++){} cout\u003c\u003ci;","int i; for(i=0;i\u003c3;i++){} cout\u003c\u003ci;","for(int i=0;i\u003c3;i++) cout\u003c\u003ci;","int x=5; for(;x>0;x--);"],"a":0,"why":"i خارج النطاق (scope).","tcode":"int x = 10;\nfor (int i = 0; i \u003c 2; i++) {\n    int x = i;\n    cout \u003c\u003c x;\n}\ncout \u003c\u003c x;","tnote":"مثال توضيحي للفكرة"},{"type":"fill","q":"أكمل التعقيد: nested loops على n هو O(n^___)","code":"//","ans":["2"],"why":"","input":"","ref":"//","refOut":""},{"type":"write","q":"اقرأ n واطبع كم مرة تقدر تقسم n على 2 (قسمة صحيحة) لحد ما يصير 1 أو أقل. (مثلا 8 → 3).","ref":"#include \u003ciostream>\nusing namespace std;\nint main(){\n    int n, c = 0; cin >> n;\n    while (n > 1) { n /= 2; c++; }\n    cout \u003c\u003c c;\n    return 0;\n}","why":"","tests":[{"in":"8","out":"3"},{"in":"1","out":"0"},{"in":"100","out":"6"},{"in":"1024","out":"10"}]}]}],"interview":{"4":[{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int cnt = 0;\nfor (int i = 0; i \u003c 5; i++)\n    for (int j = i; j \u003c 5; j++)\n        cnt++;\ncout \u003c\u003c cnt;","input":"","why":"5+4+3+2+1 = 15 (مجموع حسابي). هذا O(n²) لكن بنص الثابت.","out":"15"},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int n = 10, c = 0;\nwhile (n > 0) { n -= 3; c++; }\ncout \u003c\u003c c \u003c\u003c \" \" \u003c\u003c n;","input":"","why":"10,7,4,1,-2: c=4, n=-2.","out":"4 -2"},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int x = 0;\nfor (int i = 0; i \u003c 10; i++) {\n    if (i % 2) continue;\n    if (i == 8) break;\n    x += i;\n}\ncout \u003c\u003c x;","input":"","why":"0+2+4+6 = 12.","out":"12"},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"unsigned int u = 3;\nfor (int i = 0; i \u003c 2; i++) u--;\ncout \u003c\u003c u;","input":"","why":"3->2->1: 1.","out":"1"},{"type":"predict","q":"شو بيطبع هذا الكود؟","code":"int s = 0;\nfor (int i = 1; i \u003c= 100; i++) s += i;\ncout \u003c\u003c s \u003c\u003c \" \" \u003c\u003c 100*101/2;","input":"","why":"5050 5050 (قانون غاوس).","out":"5050 5050"},{"type":"mcq","q":"كيف تحسب مجموع 1..n بدون حلقة؟","opts":["n*n","n*(n+1)/2","n!","n^2/2"],"a":1,"why":"O(1) بدل O(n).","tcode":"int n = 5, s = 0;\nfor (int i = 1; i \u003c= n; i++) s += i;\ncout \u003c\u003c s \u003c\u003c \" \" \u003c\u003c n * (n + 1) / 2;","tnote":"مثال توضيحي: الحلقة مقابل القانون"},{"type":"mcq","q":"عندك مصفوفة من n رقم وحلقتين متداخلتين على كامل n: التعقيد؟","opts":["O(n)","O(n log n)","O(n²)","O(2^n)"],"a":2,"why":"","tcode":"int n = 4, c = 0;\nfor (int i = 0; i \u003c n; i++)\n    for (int j = 0; j \u003c n; j++)\n        c++;\ncout \u003c\u003c c;","tnote":"مثال: العداد صار n×n = 16"},{"type":"mcq","q":"ليش i*i \u003c= n أفضل من i \u003c n بفحص prime؟","opts":["لأنه أقصر","لأن عدد التكرارات √n بدل n","لأنه الوحيد الصح","لا فرق"],"a":1,"why":"","tcode":"int n = 97, steps = 0;\nbool p = true;\nfor (int i = 2; i * i \u003c= n; i++) {\n    steps++;\n    if (n % i == 0) { p = false; break; }\n}\ncout \u003c\u003c p \u003c\u003c \" \" \u003c\u003c steps;","tnote":"مثال: 97 بس 8 خطوات بدل 95"},{"type":"bug","q":"هذا الكود لحساب مجموع الأرقام الصحيحة من 1..n بيعطي نتيجة غلط لـ n كبير (مثلا 100000). لماذا؟","code":"int n = 100000;\nint s = 0;\nfor (int i = 1; i \u003c= n; i++) s += i;\ncout \u003c\u003c s;","opts":["s من نوع int وبتعدي 2.1 مليار (overflow)","الحلقة غلط","i غلط","ما في مشكلة"],"a":0,"why":"المجموع 5000050000 > 2147483647.","input":"","note":"","engNote":"البرنامج لف أكثر من اللازم: غالبا حلقة لا نهائية (infinite loop)"},{"type":"bug","q":"ليش الحلقة لا تنتهي؟","code":"for (unsigned int i = 5; i >= 0; i--) {\n    cout \u003c\u003c i \u003c\u003c \" \";\n}","opts":["unsigned عمره ما يصير سالب: i>=0 دايما true","i لازم int","الشرط غلط syntax","ما في مشكلة"],"a":0,"why":"trap مشهور بالمقابلات.","input":"","note":"","engNote":"البرنامج لف أكثر من اللازم: غالبا حلقة لا نهائية (infinite loop)"},{"type":"fill","q":"اكتب الشرط ليطبع العدد إذا كان قابل للقسمة على 3 و 5 معا","code":"for (int i = 1; i \u003c= 30; i++) {\n    if (___) cout \u003c\u003c i \u003c\u003c \" \";\n}","ans":["i%15==0","i % 15 == 0","i%3==0&&i%5==0","i % 3 == 0 && i % 5 == 0"],"why":"15 30.","input":"","ref":"for (int i = 1; i \u003c= 30; i++) {\n    if (i%15==0) cout \u003c\u003c i \u003c\u003c \" \";\n}","refOut":"15 30 "},{"type":"write","q":"FizzBuzz: اقرأ n واطبع من 1 إلى n كل رقم بسطر: Fizz إذا يقبل 3، Buzz إذا يقبل 5، FizzBuzz إذا يقبل الاثنين، وإلا الرقم.","ref":"#include \u003ciostream>\nusing namespace std;\nint main(){\n    int n; cin >> n;\n    for (int i = 1; i \u003c= n; i++) {\n        if (i % 15 == 0) cout \u003c\u003c \"FizzBuzz\";\n        else if (i % 3 == 0) cout \u003c\u003c \"Fizz\";\n        else if (i % 5 == 0) cout \u003c\u003c \"Buzz\";\n        else cout \u003c\u003c i;\n        cout \u003c\u003c endl;\n    }\n    return 0;\n}","why":"الشرط الأضيق (15) أول.","tests":[{"in":"5","out":"1\n2\nFizz\n4\nBuzz\n"},{"in":"15","out":"1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz\n"},{"in":"1","out":"1\n"}]},{"type":"write","q":"اقرأ n واطبع عدد الواحدات (1s) بالتمثيل الثنائي (binary) لـ n.","ref":"#include \u003ciostream>\nusing namespace std;\nint main(){\n    int n, c = 0; cin >> n;\n    while (n > 0) { c += n % 2; n /= 2; }\n    cout \u003c\u003c c;\n    return 0;\n}","why":"","tests":[{"in":"13","out":"3"},{"in":"0","out":"0"},{"in":"255","out":"8"},{"in":"8","out":"1"}]},{"type":"write","q":"اقرأ n واطبع آخر رقم ليس صفر (مثلا 1200 → 2).","ref":"#include \u003ciostream>\nusing namespace std;\nint main(){\n    int n; cin >> n;\n    while (n % 10 == 0) n /= 10;\n    cout \u003c\u003c n % 10;\n    return 0;\n}","why":"n > 0.","tests":[{"in":"1200","out":"2"},{"in":"45","out":"5"},{"in":"700","out":"7"}]},{"type":"write","q":"اقرأ n واطبع هل هو Armstrong (مجموع مكعبات خاناته = n) بإجابة yes/no (للأعداد ذات 3 خانات).","ref":"#include \u003ciostream>\nusing namespace std;\nint main(){\n    int n; cin >> n; int o = n, s = 0;\n    while (n > 0) { int d = n % 10; s += d*d*d; n /= 10; }\n    cout \u003c\u003c (s == o ? \"yes\" : \"no\");\n    return 0;\n}","why":"","tests":[{"in":"153","out":"yes"},{"in":"154","out":"no"},{"in":"370","out":"yes"},{"in":"100","out":"no"}]},{"type":"write","q":"اقرأ n واطبع أكبر قاسم لـ n أصغر منه (مثلا 12 → 6، و 7 → 1).","ref":"#include \u003ciostream>\nusing namespace std;\nint main(){\n    int n; cin >> n;\n    for (int i = n - 1; i >= 1; i--) if (n % i == 0) { cout \u003c\u003c i; break; }\n    return 0;\n}","why":"n > 1.","tests":[{"in":"12","out":"6"},{"in":"7","out":"1"},{"in":"100","out":"50"}]}]}};CppStudy.mount(document.getElementById('app'),DATA,window.CppEngine);</script><script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script></body></html>
